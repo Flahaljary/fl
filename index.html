@@ -17,7 +17,7 @@
       background: url('bg.webp') no-repeat center center fixed;
       background-size: cover;
       color: #ffffff;
-      padding: 16px;
+      padding: 16px 16px 84px;
     }
 
     .overlay {
@@ -360,6 +360,32 @@
       font-size: 0.78rem;
       color: #bfb0d8;
     }
+
+    /* زر صوت الخلفية العائم */
+    .sound-toggle {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 999;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(20, 15, 35, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ff9de2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .sound-toggle.muted {
+      color: #b8aacb;
+      opacity: 0.8;
+    }
   </style>
 </head>
 <body>
@@ -505,6 +531,17 @@
       <div id="clipList" class="clip-list"></div>
     </section>
   </div>
+
+  <!-- صوت الخلفية وزر التبديل -->
+  <audio id="bgAudio" src="ambient.mp3" loop preload="auto"></audio>
+
+  <button id="soundToggleBtn" class="sound-toggle" type="button" title="تشغيل / إيقاف الصوت" aria-label="تشغيل أو إيقاف الصوت">
+    <svg id="soundIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+  </button>
 
   <script>
     function openTool(viewId) {
@@ -738,6 +775,66 @@
     };
 
     renderClips();
+
+    /* ===== 4. صوت الخلفية ===== */
+    const bgAudio = document.getElementById('bgAudio');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const soundIcon = document.getElementById('soundIcon');
+
+    let userMuted = localStorage.getItem('bg_audio_muted') === '1';
+    let unlockedByInteraction = false;
+
+    const ICON_ON = `
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    `;
+
+    const ICON_OFF = `
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    `;
+
+    function syncSoundUI() {
+      const isPlaying = !bgAudio.paused && !userMuted;
+      soundToggleBtn.classList.toggle('muted', !isPlaying);
+      soundIcon.innerHTML = isPlaying ? ICON_ON : ICON_OFF;
+    }
+
+    async function tryPlayBgAudio() {
+      if (userMuted) {
+        bgAudio.pause();
+        syncSoundUI();
+        return;
+      }
+      try {
+        await bgAudio.play();
+        unlockedByInteraction = true;
+      } catch (_) {}
+      syncSoundUI();
+    }
+
+    soundToggleBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (!bgAudio.paused) {
+        userMuted = true;
+        localStorage.setItem('bg_audio_muted', '1');
+        bgAudio.pause();
+        syncSoundUI();
+      } else {
+        userMuted = false;
+        localStorage.setItem('bg_audio_muted', '0');
+        await tryPlayBgAudio();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', tryPlayBgAudio);
+    document.addEventListener('pointerdown', () => {
+      if (!userMuted && !unlockedByInteraction && bgAudio.paused) {
+        tryPlayBgAudio();
+      }
+    }, { once: true });
   </script>
 </body>
 </html>
