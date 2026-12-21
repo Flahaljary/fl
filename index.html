@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>موقعي الشخصي</title>
+  <title>مزيكا - أغاني سودانية</title>
   <style>
     * {
       margin: 0;
@@ -14,75 +14,490 @@
 
     body {
       min-height: 100vh;
-      /* استبدل bg.webp باسم صورتك إذا قمت بتغييره */
       background: url('bg.webp') no-repeat center center fixed;
       background-size: cover;
-      display: flex;
-      justify-content: center;
-      align-items: center;
       color: #ffffff;
+      padding-bottom: 110px;
     }
 
-    /* طبقة تظليل خفيفة لجعل النص واضحاً */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 10, 30, 0.35);
+      background: rgba(15, 10, 30, 0.55);
       z-index: 0;
     }
 
-    /* البطاقة الزجاجية في المنتصف */
-    .card {
+    .container {
       position: relative;
       z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    /* الهيدر */
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 18px;
       background: rgba(20, 15, 35, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #ff9de2;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #e8dcf5;
+    }
+
+    /* شريط البحث */
+    .search-box {
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(20, 15, 35, 0.65);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      backdrop-filter: blur(10px);
+    }
+
+    .search-box input::placeholder {
+      color: #bfb3d1;
+    }
+
+    /* شبكة بطاقات الفنانين */
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+    }
+
+    .artist-card {
+      background: rgba(20, 15, 35, 0.6);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 16px;
-      padding: 40px 30px;
-      max-width: 450px;
-      width: 90%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 20px 14px;
       text-align: center;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .card h1 {
-      font-size: 2rem;
-      margin-bottom: 12px;
-      color: #ff9de2;
+    .artist-card:hover {
+      transform: translateY(-3px);
+      border-color: #ff9de2;
     }
 
-    .card p {
+    .artist-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff5ea8, #ff9966);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .artist-card h3 {
       font-size: 1.05rem;
-      line-height: 1.6;
-      margin-bottom: 24px;
-      color: #f0e6f6;
+      margin-bottom: 4px;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 12px 28px;
-      background: linear-gradient(45deg, #ff5ea8, #ff9966);
+    .artist-card span {
+      font-size: 0.82rem;
+      color: #d0c3e0;
+    }
+
+    /* عرض أغاني الفنان */
+    .songs-view {
+      display: none;
+      background: rgba(20, 15, 35, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .songs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
-      text-decoration: none;
-      border-radius: 30px;
-      font-weight: bold;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
     }
 
-    .btn:hover {
-      transform: scale(1.05);
-      opacity: 0.9;
+    .song-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid transparent;
+      transition: background 0.2s ease;
+    }
+
+    .song-item.active {
+      border-color: #ff5ea8;
+      background: rgba(255, 94, 168, 0.16);
+    }
+
+    .song-info {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .song-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .song-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn.play-btn {
+      background: linear-gradient(45deg, #ff5ea8, #ff9966);
+    }
+
+    /* مشغل الصوت السفلي */
+    .player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(18, 12, 32, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 16px;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .player-bar.visible {
+      display: flex;
+    }
+
+    .player-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .player-title {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #ff9de2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-artist {
+      font-size: 0.8rem;
+      color: #d0c3e0;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .ctrl-btn.primary {
+      background: linear-gradient(45deg, #ff5ea8, #ff9966);
+      border: none;
+    }
+
+    .ctrl-btn.close-btn {
+      background: rgba(255, 70, 90, 0.25);
+      border-color: rgba(255, 70, 90, 0.5);
     }
   </style>
 </head>
 <body>
   <div class="overlay"></div>
-  <div class="card">
-    <h1>أهلاً بك في موقعي</h1>
-    <p>هذه صفحتي الشخصية المستضافة على GitHub Pages. يمكنك تعديل هذا النص وإضافة روابطك ومشاريعك كما تحب.</p>
-    <a href="#" class="btn">تواصل معي</a>
+
+  <div class="container">
+    <header>
+      <h1>مزيكا</h1>
+      <p>أغاني سودانية — اختر الفنان للاستماع أو التحميل</p>
+    </header>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن فنان أو أغنية...">
+    </div>
+
+    <!-- قائمة بطاقات الفنانين -->
+    <div id="artistsGrid" class="artists-grid"></div>
+
+    <!-- قائمة أغاني الفنان المحدد -->
+    <div id="songsView" class="songs-view">
+      <div class="songs-header">
+        <h2 id="selectedArtistName">اسم الفنان</h2>
+        <button class="back-btn" id="backBtn">رجوع للفنانين</button>
+      </div>
+      <div id="songsList"></div>
+    </div>
   </div>
+
+  <!-- مشغل الصوت السفلي -->
+  <div id="playerBar" class="player-bar">
+    <div class="player-info">
+      <div id="playerTitle" class="player-title">-</div>
+      <div id="playerArtist" class="player-artist">-</div>
+    </div>
+    <div class="player-controls">
+      <button class="ctrl-btn" id="prevBtn" title="السابقة">&#9664;</button>
+      <button class="ctrl-btn primary" id="playPauseBtn" title="تشغيل / إيقاف مؤقت">&#10074;&#10074;</button>
+      <button class="ctrl-btn" id="nextBtn" title="التالية">&#9654;</button>
+      <button class="ctrl-btn close-btn" id="closePlayerBtn" title="إيقاف والخروج">&#10005;</button>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" preload="none"></audio>
+
+  <script>
+    // أضف الفنانين وروابط ملفات MP3 هنا
+    const ARTISTS = [
+      {
+        name: "محمد وردي",
+        songs: [
+          { title: "أكتوبر الأخضر", url: "songs/wardi-1.mp3" },
+          { title: "المرسال", url: "songs/wardi-2.mp3" }
+        ]
+      },
+      {
+        name: "محمود عبد العزيز",
+        songs: [
+          { title: "سيب عنادك", url: "songs/mahmoud-1.mp3" },
+          { title: "يا زول يا جميل", url: "songs/mahmoud-2.mp3" }
+        ]
+      },
+      {
+        name: "إنصاف مدني",
+        songs: [
+          { title: "أغنية 1", url: "songs/ensaf-1.mp3" },
+          { title: "أغنية 2", url: "songs/ensaf-2.mp3" }
+        ]
+      },
+      {
+        name: "سولجا (Solja)",
+        songs: [
+          { title: "تراك 1", url: "songs/solja-1.mp3" },
+          { title: "تراك 2", url: "songs/solja-2.mp3" }
+        ]
+      }
+    ];
+
+    const artistsGrid = document.getElementById('artistsGrid');
+    const songsView = document.getElementById('songsView');
+    const songsList = document.getElementById('songsList');
+    const selectedArtistName = document.getElementById('selectedArtistName');
+    const backBtn = document.getElementById('backBtn');
+    const searchInput = document.getElementById('searchInput');
+
+    const audioPlayer = document.getElementById('audioPlayer');
+    const playerBar = document.getElementById('playerBar');
+    const playerTitle = document.getElementById('playerTitle');
+    const playerArtist = document.getElementById('playerArtist');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const closePlayerBtn = document.getElementById('closePlayerBtn');
+
+    let currentArtist = null;
+    let currentSongIndex = -1;
+
+    function renderArtists(filter = '') {
+      artistsGrid.innerHTML = '';
+      const q = filter.trim().toLowerCase();
+
+      ARTISTS.forEach((artist) => {
+        const matchArtist = artist.name.toLowerCase().includes(q);
+        const matchSong = artist.songs.some(s => s.title.toLowerCase().includes(q));
+        if (!matchArtist && !matchSong) return;
+
+        const card = document.createElement('div');
+        card.className = 'artist-card';
+        card.innerHTML = `
+          <div class="artist-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </div>
+          <h3>${artist.name}</h3>
+          <span>${artist.songs.length} أغنية</span>
+        `;
+        card.onclick = () => openArtist(artist);
+        artistsGrid.appendChild(card);
+      });
+    }
+
+    function openArtist(artist) {
+      currentArtist = artist;
+      selectedArtistName.textContent = artist.name;
+      artistsGrid.style.display = 'none';
+      songsView.style.display = 'block';
+      renderSongs();
+    }
+
+    function renderSongs() {
+      songsList.innerHTML = '';
+      if (!currentArtist) return;
+
+      currentArtist.songs.forEach((song, index) => {
+        const isActive = (audioPlayer.src.endsWith(song.url) && currentSongIndex === index);
+        const item = document.createElement('div');
+        item.className = `song-item ${isActive ? 'active' : ''}`;
+        item.innerHTML = `
+          <div class="song-info" onclick="playSong(${index})">
+            <div class="song-title">${song.title}</div>
+          </div>
+          <div class="song-actions">
+            <button class="icon-btn play-btn" onclick="playSong(${index})">تشغيل</button>
+            <a class="icon-btn" href="${song.url}" download>تحميل</a>
+          </div>
+        `;
+        songsList.appendChild(item);
+      });
+    }
+
+    function playSong(index) {
+      if (!currentArtist || !currentArtist.songs[index]) return;
+      currentSongIndex = index;
+      const song = currentArtist.songs[index];
+
+      audioPlayer.src = song.url;
+      audioPlayer.play().catch(() => {});
+
+      playerTitle.textContent = song.title;
+      playerArtist.textContent = currentArtist.name;
+      playerBar.classList.add('visible');
+      playPauseBtn.innerHTML = '&#10074;&#10074;';
+      renderSongs();
+    }
+
+    // التشغيل التلقائي للأغنية التالية عند الانتهاء
+    audioPlayer.addEventListener('ended', () => {
+      if (currentArtist && currentSongIndex < currentArtist.songs.length - 1) {
+        playSong(currentSongIndex + 1);
+      } else {
+        playPauseBtn.innerHTML = '&#9654;';
+      }
+    });
+
+    playPauseBtn.onclick = () => {
+      if (audioPlayer.paused) {
+        audioPlayer.play();
+        playPauseBtn.innerHTML = '&#10074;&#10074;';
+      } else {
+        audioPlayer.pause();
+        playPauseBtn.innerHTML = '&#9654;';
+      }
+    };
+
+    nextBtn.onclick = () => {
+      if (currentArtist && currentSongIndex < currentArtist.songs.length - 1) {
+        playSong(currentSongIndex + 1);
+      }
+    };
+
+    prevBtn.onclick = () => {
+      if (currentArtist && currentSongIndex > 0) {
+        playSong(currentSongIndex - 1);
+      }
+    };
+
+    // إيقاف الصوت والخروج من المشغل بعلامة X
+    closePlayerBtn.onclick = () => {
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      audioPlayer.removeAttribute('src');
+      audioPlayer.load(); // إيقاف أي تحميل في الخلفية لتوفير البيانات
+      playerBar.classList.remove('visible');
+      currentSongIndex = -1;
+      renderSongs();
+    };
+
+    backBtn.onclick = () => {
+      songsView.style.display = 'none';
+      artistsGrid.style.display = 'grid';
+    };
+
+    searchInput.addEventListener('input', (e) => {
+      if (songsView.style.display === 'block') {
+        songsView.style.display = 'none';
+        artistsGrid.style.display = 'grid';
+      }
+      renderArtists(e.target.value);
+    });
+
+    renderArtists();
+  </script>
 </body>
 </html>
