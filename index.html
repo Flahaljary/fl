@@ -75,7 +75,7 @@ h1{
 @keyframes shine{to{background-position:-250% 0}}
 .sub{margin-top:.35rem;font-size:clamp(1.05rem,2.9vw,1.4rem);color:#fff6dc}
 
-/* شريط التاريخ والساعة — حماية صارمة لتصميم المؤقت على كل الشاشات */
+/* شريط التاريخ والساعة */
 .datetime-bar{
   display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;
   background:rgba(8,13,44,.94);
@@ -121,27 +121,46 @@ h1{
 }
 .welcome-top{
   display:flex;
-  align-items:flex-start;
+  align-items:center;
   justify-content:space-between;
-  gap:12px;
+  gap:14px;
 }
 .welcome-copy{flex:1 1 auto;min-width:0}
-.welcome-tag{color:var(--gold);font-family:var(--font-display);font-size:clamp(1.1rem,2.8vw,1.35rem);margin-bottom:6px}
 .welcome-copy p{font-size:clamp(1.15rem,2.8vw,1.38rem);line-height:1.85;color:#ffffff}
 
-/* بطاقة عدد الزوار المصغّرة في الزاوية اليسرى */
-.visitor-box{
+/* زر صوت الخلفية مكان الزوار */
+.audio-btn{
   flex:none;
-  min-width:78px;
-  text-align:center;
+  min-width:108px;
+  min-height:62px;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
   background:rgba(255,214,107,.14);
   border:1.5px solid rgba(255,214,107,.65);
-  border-radius:12px;
-  padding:6px 10px;
-  line-height:1.15;
+  border-radius:14px;
+  padding:8px 14px;
+  color:var(--gold);
+  font-family:var(--font-display);
+  font-size:1.05rem;
+  cursor:pointer;
+  transition:transform .15s ease,background .15s ease,border-color .15s ease;
 }
-.visitor-box small{display:block;color:#fff2c2;font-size:.82rem;font-weight:700}
-.visitor-num{font-family:var(--font-display);font-size:1.15rem;color:var(--gold);margin-top:2px;white-space:nowrap}
+.audio-btn:hover{
+  background:rgba(255,214,107,.26);
+  border-color:var(--gold);
+}
+.audio-btn:active{transform:scale(.96)}
+.audio-btn.playing{
+  background:linear-gradient(180deg,#ffe699,#d99a26);
+  color:#1f1200;
+  border-color:#fff2bd;
+  box-shadow:0 0 18px rgba(255,214,107,.4);
+}
+.audio-btn .ico{font-size:1.35rem;line-height:1}
+.audio-btn .lbl{font-size:.9rem;font-weight:700;white-space:nowrap}
 
 /* شبكة البطاقات المربعة */
 .tiles-grid{
@@ -297,7 +316,7 @@ h1{
 .nodata{text-align:center;font-size:1.2rem;line-height:1.95;font-family:var(--font-ui)}
 .nodata small{display:block;opacity:.82;font-size:1rem}
 
-/* التسبيح: العدادات والأزرار في اليمين، والتسبيحات في اليسار */
+/* التسبيح */
 .tr{display:flex;flex-direction:row-reverse;align-items:center;gap:10px;padding:12px 0;border-bottom:1.5px solid rgba(255,214,107,.22)}
 .tr .ph{flex:1;font-size:clamp(1.25rem,3.6vw,1.6rem);text-align:left;font-family:var(--font-quran);color:#fff7d6}
 .tr .n{font-family:var(--font-display);font-size:clamp(1.5rem,4vw,1.9rem);min-width:56px;text-align:center;color:var(--gold)}
@@ -387,15 +406,16 @@ h1{
   <section class="welcome-card" aria-label="بطاقة ترحيبية">
     <div class="welcome-top">
       <div class="welcome-copy">
-        <div class="welcome-tag">🕌 أهلاً بك في رحاب الذكر</div>
         <p>صُمِّم هذا الموقع ليكون رفيقاً يومياً واضحاً ومريحاً للعين يعينك على تلاوة القرآن الكريم، والمواظبة على الأذكار، والاستغفار والتسبيح، ومعرفة مواقيت الصلاة.</p>
       </div>
-      <div class="visitor-box">
-        <small>الزوار</small>
-        <div class="visitor-num" id="visitorCount">٠</div>
-      </div>
+      <button class="audio-btn" id="audioToggle" type="button" aria-pressed="false" aria-label="تشغيل أو إيقاف صوت الخلفية">
+        <span class="ico" id="audioIcon">🔇</span>
+        <span class="lbl" id="audioLabel">صوت خلفية</span>
+      </button>
     </div>
   </section>
+
+  <audio id="bgAudio" src="audio.mp3" preload="metadata" loop playsinline></audio>
 
   <section class="tiles-grid" aria-label="أقسام الموقع">
     <button class="tile" type="button" data-target="prayer">
@@ -518,14 +538,77 @@ var S={
 var buzz=function(){try{navigator.vibrate&&navigator.vibrate(14)}catch(e){}};
 var $=function(i){return document.getElementById(i)};
 
-/* زيادة عدد الزوار 1 عند كل تحميل للصفحة */
-function incrementVisitorCount(){
-  var count = Number(S.get('visitors', 0)) + 1;
-  S.set('visitors', count);
-  $('visitorCount').textContent = ar(count);
-  return count;
+/* صوت خلفية هادئ ومستمر */
+var bgAudio=$('bgAudio');
+var audioBtn=$('audioToggle');
+var audioIcon=$('audioIcon');
+var audioLabel=$('audioLabel');
+var BG_VOL=0.25;
+var wasPlayingBeforeHide=false;
+var fadeTimer=null;
+
+bgAudio.volume=BG_VOL;
+
+function syncAudioUI(){
+  var playing=!bgAudio.paused;
+  audioBtn.classList.toggle('playing',playing);
+  audioBtn.setAttribute('aria-pressed',playing?'true':'false');
+  audioIcon.textContent=playing?'🔊':'🔇';
+  audioLabel.textContent=playing?'الخلفية شغالة':'صوت خلفية';
 }
-incrementVisitorCount();
+
+function fadeVolume(target,ms,done){
+  if(fadeTimer){cancelAnimationFrame(fadeTimer);fadeTimer=null}
+  var start=bgAudio.volume,diff=target-start,t0=performance.now();
+  function step(now){
+    var p=Math.min(1,(now-t0)/ms);
+    bgAudio.volume=Math.max(0,Math.min(1,start+diff*p));
+    if(p<1){fadeTimer=requestAnimationFrame(step)}
+    else{fadeTimer=null;if(done)done()}
+  }
+  fadeTimer=requestAnimationFrame(step);
+}
+
+audioBtn.addEventListener('click',function(){
+  if(bgAudio.paused){
+    bgAudio.volume=0.02;
+    bgAudio.play().then(function(){
+      fadeVolume(BG_VOL,450);
+      syncAudioUI();
+    }).catch(function(){
+      audioLabel.textContent='تعذّر';
+      setTimeout(syncAudioUI,1500);
+    });
+  }else{
+    fadeVolume(0,250,function(){
+      bgAudio.pause();
+      bgAudio.volume=BG_VOL;
+      syncAudioUI();
+    });
+  }
+});
+
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){
+    if(!bgAudio.paused){
+      wasPlayingBeforeHide=true;
+      bgAudio.pause();
+      syncAudioUI();
+    }
+  }else if(wasPlayingBeforeHide){
+    wasPlayingBeforeHide=false;
+    bgAudio.volume=0.02;
+    bgAudio.play().then(function(){
+      fadeVolume(BG_VOL,400);
+      syncAudioUI();
+    }).catch(syncAudioUI);
+  }
+});
+
+bgAudio.addEventListener('play',syncAudioUI);
+bgAudio.addEventListener('pause',syncAudioUI);
+bgAudio.addEventListener('ended',syncAudioUI);
+syncAudioUI();
 
 /* الساعة والتاريخ الميلادي والهجري */
 function updateDateTime(){
@@ -691,7 +774,7 @@ $('adTabs').onclick=function(e){var b=e.target.closest('.tab');if(!b)return;adTa
 $('adReset').onclick=function(){adDone[adTab]={};S.set('adh',adDone);drawAd()};
 drawAd();
 
-/* المصحف — مصدر Quran.com API v4 بدون أي تعديل أو تحريف للنص */
+/* المصحف */
 var N=['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
 var C=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
 var FULL=null,CACHE=S.get('qcache_v4',{}),cur=S.get('qcur',1),fs=S.get('qfs',2.15);
