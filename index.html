@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مزيكا - أغاني سودانية</title>
+  <title>أدوات ذكية</title>
   <style>
     * {
       margin: 0;
@@ -17,30 +17,29 @@
       background: url('bg.webp') no-repeat center center fixed;
       background-size: cover;
       color: #ffffff;
-      padding-bottom: 110px;
+      padding: 16px;
     }
 
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 10, 30, 0.55);
+      background: rgba(12, 8, 26, 0.62);
       z-index: 0;
     }
 
     .container {
       position: relative;
       z-index: 1;
-      max-width: 900px;
+      max-width: 1050px;
       margin: 0 auto;
-      padding: 24px 16px;
     }
 
     /* الهيدر */
     header {
       text-align: center;
-      margin-bottom: 24px;
-      padding: 18px;
-      background: rgba(20, 15, 35, 0.55);
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      background: rgba(20, 15, 35, 0.65);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -48,232 +47,318 @@
     }
 
     header h1 {
-      font-size: 2rem;
+      font-size: 1.9rem;
       color: #ff9de2;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     header p {
-      font-size: 0.95rem;
-      color: #e8dcf5;
+      font-size: 0.92rem;
+      color: #e4d8f2;
     }
 
-    /* شريط البحث */
-    .search-box {
-      margin-bottom: 20px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(20, 15, 35, 0.65);
-      color: #fff;
-      font-size: 1rem;
-      outline: none;
-      backdrop-filter: blur(10px);
-    }
-
-    .search-box input::placeholder {
-      color: #bfb3d1;
-    }
-
-    /* شبكة بطاقات الفنانين */
-    .artists-grid {
+    /* شبكة بطاقات مربعة متجاوبة تلقائياً */
+    .tools-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
       gap: 14px;
+      grid-auto-flow: row;
     }
 
-    .artist-card {
-      background: rgba(20, 15, 35, 0.6);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 14px;
-      padding: 20px 14px;
+    @media (max-width: 480px) {
+      .tools-grid {
+        grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+        gap: 10px;
+      }
+    }
+
+    .tool-card-btn {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      background: rgba(20, 15, 35, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .artist-card:hover {
-      transform: translateY(-3px);
+    .tool-card-btn:hover {
+      transform: translateY(-4px);
       border-color: #ff9de2;
+      background: rgba(30, 20, 50, 0.78);
     }
 
-    .artist-icon {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
+    .tool-icon {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 10px;
+      border-radius: 14px;
       background: linear-gradient(135deg, #ff5ea8, #ff9966);
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
-    .artist-card h3 {
-      font-size: 1.05rem;
+    .tool-card-btn h2 {
+      font-size: 1rem;
       margin-bottom: 4px;
-    }
-
-    .artist-card span {
-      font-size: 0.82rem;
-      color: #d0c3e0;
-    }
-
-    /* عرض أغاني الفنان */
-    .songs-view {
-      display: none;
-      background: rgba(20, 15, 35, 0.68);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .songs-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .back-btn {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.9rem;
+      line-height: 1.25;
     }
 
-    .song-item {
+    .tool-card-btn p {
+      font-size: 0.76rem;
+      color: #d6c8e8;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* حاوية الأداة المفتوحة */
+    .tool-view {
+      display: none;
+      background: rgba(20, 15, 35, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .tool-view.active {
+      display: block;
+    }
+
+    .view-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid transparent;
-      transition: background 0.2s ease;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .song-item.active {
-      border-color: #ff5ea8;
-      background: rgba(255, 94, 168, 0.16);
+    .view-header h2 {
+      font-size: 1.2rem;
+      color: #ff9de2;
     }
 
-    .song-info {
-      flex: 1;
-      cursor: pointer;
-    }
-
-    .song-title {
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    .song-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      border: none;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      text-decoration: none;
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
-    .icon-btn.play-btn {
+    .btn.primary {
       background: linear-gradient(45deg, #ff5ea8, #ff9966);
+      border: none;
+      font-weight: 700;
     }
 
-    /* مشغل الصوت السفلي */
-    .player-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(18, 12, 32, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 12px 16px;
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
+    .btn.danger {
+      background: rgba(255, 70, 90, 0.25);
+      border-color: rgba(255, 70, 90, 0.5);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .status {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: #ff9de2;
+      min-height: 18px;
+    }
+
+    /* ===== 1. محرر HTML ===== */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
 
-    .player-bar.visible {
-      display: flex;
+    @media (max-width: 768px) {
+      .editor-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .player-info {
-      flex: 1;
-      min-width: 0;
+    .pane label {
+      display: block;
+      font-size: 0.85rem;
+      color: #d8c8eb;
+      margin-bottom: 6px;
     }
 
-    .player-title {
-      font-size: 0.95rem;
-      font-weight: bold;
-      color: #ff9de2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .player-artist {
-      font-size: 0.8rem;
-      color: #d0c3e0;
-    }
-
-    .player-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .ctrl-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
+    .code-area {
+      width: 100%;
+      height: 390px;
+      padding: 12px;
+      border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
+      background: rgba(10, 8, 20, 0.84);
+      color: #f4f0ff;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.9rem;
+      direction: ltr;
+      text-align: left;
+      resize: vertical;
+      outline: none;
     }
 
-    .ctrl-btn.primary {
+    iframe {
+      width: 100%;
+      height: 390px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #ffffff;
+    }
+
+    /* ===== 2. الآلة الحاسبة الذكية ===== */
+    .calc-wrap {
+      max-width: 390px;
+      margin: 0 auto;
+    }
+
+    .calc-screen {
+      background: rgba(10, 8, 20, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: left;
+      direction: ltr;
+    }
+
+    .calc-expr {
+      font-size: 0.95rem;
+      color: #bfaee0;
+      min-height: 22px;
+      word-break: break-all;
+    }
+
+    .calc-result {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #fff;
+      min-height: 44px;
+      word-break: break-all;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      direction: ltr;
+    }
+
+    .calc-btn {
+      padding: 14px 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .calc-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .calc-btn.op {
+      color: #ff9de2;
+      background: rgba(255, 94, 168, 0.14);
+    }
+
+    .calc-btn.fn {
+      font-size: 0.85rem;
+      color: #a8d8ff;
+      background: rgba(100, 180, 255, 0.12);
+    }
+
+    .calc-btn.eq {
       background: linear-gradient(45deg, #ff5ea8, #ff9966);
       border: none;
+      color: #fff;
     }
 
-    .ctrl-btn.close-btn {
+    .calc-btn.clear {
       background: rgba(255, 70, 90, 0.25);
       border-color: rgba(255, 70, 90, 0.5);
+    }
+
+    /* ===== 3. الحافظة الذكية ===== */
+    .clip-input {
+      width: 100%;
+      min-height: 110px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 8, 20, 0.78);
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .clip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .clip-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .clip-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+      color: #f4ecff;
+    }
+
+    .clip-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #bfb0d8;
     }
   </style>
 </head>
@@ -282,222 +367,377 @@
 
   <div class="container">
     <header>
-      <h1>مزيكا</h1>
-      <p>أغاني سودانية — اختر الفنان للاستماع أو التحميل</p>
+      <h1>أدوات ذكية</h1>
+      <p>اختر الأداة التي تريد استخدامها</p>
     </header>
 
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="ابحث عن فنان أو أغنية...">
-    </div>
-
-    <!-- قائمة بطاقات الفنانين -->
-    <div id="artistsGrid" class="artists-grid"></div>
-
-    <!-- قائمة أغاني الفنان المحدد -->
-    <div id="songsView" class="songs-view">
-      <div class="songs-header">
-        <h2 id="selectedArtistName">اسم الفنان</h2>
-        <button class="back-btn" id="backBtn">رجوع للفنانين</button>
+    <!-- الصفحة الرئيسية: بطاقات مربعة تتوسع تلقائياً في صفوف -->
+    <div id="homeGrid" class="tools-grid">
+      <div class="tool-card-btn" onclick="openTool('htmlView')">
+        <div class="tool-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </div>
+        <h2>محرر HTML اللحظي</h2>
+        <p>كتابة ومعاينة فورية</p>
       </div>
-      <div id="songsList"></div>
-    </div>
-  </div>
 
-  <!-- مشغل الصوت السفلي -->
-  <div id="playerBar" class="player-bar">
-    <div class="player-info">
-      <div id="playerTitle" class="player-title">-</div>
-      <div id="playerArtist" class="player-artist">-</div>
-    </div>
-    <div class="player-controls">
-      <button class="ctrl-btn" id="prevBtn" title="السابقة">&#9664;</button>
-      <button class="ctrl-btn primary" id="playPauseBtn" title="تشغيل / إيقاف مؤقت">&#10074;&#10074;</button>
-      <button class="ctrl-btn" id="nextBtn" title="التالية">&#9654;</button>
-      <button class="ctrl-btn close-btn" id="closePlayerBtn" title="إيقاف والخروج">&#10005;</button>
-    </div>
-  </div>
+      <div class="tool-card-btn" onclick="openTool('calcView')">
+        <div class="tool-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+            <line x1="8" y1="6" x2="16" y2="6"></line>
+            <line x1="8" y1="11" x2="8" y2="11"></line>
+            <line x1="12" y1="11" x2="12" y2="11"></line>
+            <line x1="16" y1="11" x2="16" y2="11"></line>
+            <line x1="8" y1="15" x2="8" y2="15"></line>
+            <line x1="12" y1="15" x2="12" y2="15"></line>
+            <line x1="16" y1="15" x2="16" y2="19"></line>
+          </svg>
+        </div>
+        <h2>آلة حاسبة ذكية</h2>
+        <p>أرقام ودوال علمية</p>
+      </div>
 
-  <audio id="audioPlayer" preload="none"></audio>
+      <div class="tool-card-btn" onclick="openTool('clipView')">
+        <div class="tool-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+          </svg>
+        </div>
+        <h2>الحافظة الذكية</h2>
+        <p>نسخ ولصق وحفظ</p>
+      </div>
+    </div>
+
+    <!-- 1. أداة محرر HTML اللحظي -->
+    <section id="htmlView" class="tool-view">
+      <div class="view-header">
+        <h2>محرر HTML اللحظي</h2>
+        <button class="btn" onclick="goHome()">رجوع للأدوات</button>
+      </div>
+      <div class="actions-row">
+        <button class="btn primary" id="runHtmlBtn">تشغيل</button>
+        <button class="btn" id="copyHtmlBtn">نسخ الكود</button>
+        <button class="btn" id="downloadHtmlBtn">تحميل HTML</button>
+        <button class="btn danger" id="clearHtmlBtn">مسح</button>
+      </div>
+      <div class="editor-grid">
+        <div class="pane">
+          <label for="codeInput">الكود (HTML / CSS / JS)</label>
+          <textarea id="codeInput" class="code-area" spellcheck="false"></textarea>
+        </div>
+        <div class="pane">
+          <label>المعاينة المباشرة</label>
+          <iframe id="previewFrame" sandbox="allow-scripts allow-modals"></iframe>
+        </div>
+      </div>
+      <div class="status" id="htmlStatus"></div>
+    </section>
+
+    <!-- 2. أداة الآلة الحاسبة الذكية -->
+    <section id="calcView" class="tool-view">
+      <div class="view-header">
+        <h2>آلة حاسبة ذكية</h2>
+        <button class="btn" onclick="goHome()">رجوع للأدوات</button>
+      </div>
+      <div class="calc-wrap">
+        <div class="calc-screen">
+          <div id="calcExpr" class="calc-expr"></div>
+          <div id="calcResult" class="calc-result">0</div>
+        </div>
+        <div class="calc-grid">
+          <button class="calc-btn fn" onclick="calcInsert('sin(')">sin</button>
+          <button class="calc-btn fn" onclick="calcInsert('cos(')">cos</button>
+          <button class="calc-btn fn" onclick="calcInsert('tan(')">tan</button>
+          <button class="calc-btn fn" onclick="calcInsert('log(')">log</button>
+          <button class="calc-btn clear" onclick="calcClear()">C</button>
+
+          <button class="calc-btn fn" onclick="calcInsert('sqrt(')">√</button>
+          <button class="calc-btn fn" onclick="calcInsert('(')">(</button>
+          <button class="calc-btn fn" onclick="calcInsert(')')">)</button>
+          <button class="calc-btn fn" onclick="calcInsert('^')">^</button>
+          <button class="calc-btn op" onclick="calcBackspace()">⌫</button>
+
+          <button class="calc-btn" onclick="calcInsert('7')">7</button>
+          <button class="calc-btn" onclick="calcInsert('8')">8</button>
+          <button class="calc-btn" onclick="calcInsert('9')">9</button>
+          <button class="calc-btn op" onclick="calcInsert('/')">÷</button>
+          <button class="calc-btn fn" onclick="calcInsert('pi')">π</button>
+
+          <button class="calc-btn" onclick="calcInsert('4')">4</button>
+          <button class="calc-btn" onclick="calcInsert('5')">5</button>
+          <button class="calc-btn" onclick="calcInsert('6')">6</button>
+          <button class="calc-btn op" onclick="calcInsert('*')">×</button>
+          <button class="calc-btn fn" onclick="calcInsert('%')">%</button>
+
+          <button class="calc-btn" onclick="calcInsert('1')">1</button>
+          <button class="calc-btn" onclick="calcInsert('2')">2</button>
+          <button class="calc-btn" onclick="calcInsert('3')">3</button>
+          <button class="calc-btn op" onclick="calcInsert('-')">−</button>
+          <button class="calc-btn fn" onclick="calcInsert('e')">e</button>
+
+          <button class="calc-btn" onclick="calcInsert('0')">0</button>
+          <button class="calc-btn" onclick="calcInsert('.')">.</button>
+          <button class="calc-btn fn" onclick="calcInsert('00')">00</button>
+          <button class="calc-btn op" onclick="calcInsert('+')">+</button>
+          <button class="calc-btn eq" onclick="calcEvaluate()">=</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. أداة الحافظة الذكية -->
+    <section id="clipView" class="tool-view">
+      <div class="view-header">
+        <h2>الحافظة الذكية</h2>
+        <button class="btn" onclick="goHome()">رجوع للأدوات</button>
+      </div>
+      <textarea id="clipInput" class="clip-input" placeholder="اكتب أو الصق النص هنا لحفظه..."></textarea>
+      <div class="actions-row">
+        <button class="btn primary" id="saveClipBtn">حفظ في الحافظة</button>
+        <button class="btn" id="pasteClipBtn">لصق من الجهاز</button>
+        <button class="btn danger" id="clearClipInputBtn">تفريغ المربع</button>
+      </div>
+      <div class="status" id="clipStatus"></div>
+      <div id="clipList" class="clip-list"></div>
+    </section>
+  </div>
 
   <script>
-    // أضف الفنانين وروابط ملفات MP3 هنا
-    const ARTISTS = [
-      {
-        name: "محمد وردي",
-        songs: [
-          { title: "أكتوبر الأخضر", url: "songs/wardi-1.mp3" },
-          { title: "المرسال", url: "songs/wardi-2.mp3" }
-        ]
-      },
-      {
-        name: "محمود عبد العزيز",
-        songs: [
-          { title: "سيب عنادك", url: "songs/mahmoud-1.mp3" },
-          { title: "يا زول يا جميل", url: "songs/mahmoud-2.mp3" }
-        ]
-      },
-      {
-        name: "إنصاف مدني",
-        songs: [
-          { title: "أغنية 1", url: "songs/ensaf-1.mp3" },
-          { title: "أغنية 2", url: "songs/ensaf-2.mp3" }
-        ]
-      },
-      {
-        name: "سولجا (Solja)",
-        songs: [
-          { title: "تراك 1", url: "songs/solja-1.mp3" },
-          { title: "تراك 2", url: "songs/solja-2.mp3" }
-        ]
+    function openTool(viewId) {
+      document.getElementById('homeGrid').style.display = 'none';
+      document.querySelectorAll('.tool-view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+    }
+
+    function goHome() {
+      document.querySelectorAll('.tool-view').forEach(v => v.classList.remove('active'));
+      document.getElementById('homeGrid').style.display = 'grid';
+    }
+
+    /* ===== 1. منطق محرر HTML ===== */
+    const codeInput = document.getElementById('codeInput');
+    const previewFrame = document.getElementById('previewFrame');
+    const htmlStatus = document.getElementById('htmlStatus');
+
+    const DEFAULT_HTML = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Tahoma, sans-serif; background: #141022; color: #fff; text-align: center; padding: 36px 16px; }
+    h2 { color: #ff9de2; }
+  </style>
+</head>
+<body>
+  <h2>مرحباً بك في المحرر اللحظي</h2>
+  <p>عدّل الكود وشاهد النتيجة فوراً.</p>
+</body>
+</html>`;
+
+    codeInput.value = localStorage.getItem('smart_html_code') || DEFAULT_HTML;
+
+    function updatePreview() {
+      previewFrame.srcdoc = codeInput.value;
+      try { localStorage.setItem('smart_html_code', codeInput.value); } catch (_) {}
+    }
+
+    let htmlTimer;
+    codeInput.addEventListener('input', () => {
+      clearTimeout(htmlTimer);
+      htmlTimer = setTimeout(updatePreview, 180);
+    });
+
+    document.getElementById('runHtmlBtn').onclick = () => {
+      updatePreview();
+      htmlStatus.textContent = 'تم تحديث المعاينة.';
+    };
+
+    document.getElementById('copyHtmlBtn').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(codeInput.value);
+        htmlStatus.textContent = 'تم نسخ الكود.';
+      } catch (_) {
+        codeInput.select();
+        document.execCommand('copy');
+        htmlStatus.textContent = 'تم نسخ الكود.';
       }
-    ];
+    };
 
-    const artistsGrid = document.getElementById('artistsGrid');
-    const songsView = document.getElementById('songsView');
-    const songsList = document.getElementById('songsList');
-    const selectedArtistName = document.getElementById('selectedArtistName');
-    const backBtn = document.getElementById('backBtn');
-    const searchInput = document.getElementById('searchInput');
+    document.getElementById('downloadHtmlBtn').onclick = () => {
+      const blob = new Blob([codeInput.value], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      htmlStatus.textContent = 'تم تحميل الملف index.html.';
+    };
 
-    const audioPlayer = document.getElementById('audioPlayer');
-    const playerBar = document.getElementById('playerBar');
-    const playerTitle = document.getElementById('playerTitle');
-    const playerArtist = document.getElementById('playerArtist');
-    const playPauseBtn = document.getElementById('playPauseBtn');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const closePlayerBtn = document.getElementById('closePlayerBtn');
+    document.getElementById('clearHtmlBtn').onclick = () => {
+      codeInput.value = '';
+      updatePreview();
+      htmlStatus.textContent = 'تم مسح المحرر.';
+    };
 
-    let currentArtist = null;
-    let currentSongIndex = -1;
+    updatePreview();
 
-    function renderArtists(filter = '') {
-      artistsGrid.innerHTML = '';
-      const q = filter.trim().toLowerCase();
+    /* ===== 2. منطق الآلة الحاسبة الذكية ===== */
+    let calcExpression = '';
+    const calcExprEl = document.getElementById('calcExpr');
+    const calcResultEl = document.getElementById('calcResult');
 
-      ARTISTS.forEach((artist) => {
-        const matchArtist = artist.name.toLowerCase().includes(q);
-        const matchSong = artist.songs.some(s => s.title.toLowerCase().includes(q));
-        if (!matchArtist && !matchSong) return;
+    function updateCalcScreen() {
+      calcExprEl.textContent = calcExpression;
+    }
 
-        const card = document.createElement('div');
-        card.className = 'artist-card';
-        card.innerHTML = `
-          <div class="artist-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-              <path d="M9 18V5l12-2v13"></path>
-              <circle cx="6" cy="18" r="3"></circle>
-              <circle cx="18" cy="16" r="3"></circle>
-            </svg>
+    function calcInsert(val) {
+      calcExpression += val;
+      updateCalcScreen();
+    }
+
+    function calcClear() {
+      calcExpression = '';
+      calcExprEl.textContent = '';
+      calcResultEl.textContent = '0';
+    }
+
+    function calcBackspace() {
+      calcExpression = calcExpression.slice(0, -1);
+      updateCalcScreen();
+    }
+
+    function calcEvaluate() {
+      if (!calcExpression.trim()) return;
+      try {
+        const sanitized = calcExpression
+          .replace(/pi/g, 'Math.PI')
+          .replace(/\be\b/g, 'Math.E')
+          .replace(/sqrt\(/g, 'Math.sqrt(')
+          .replace(/log\(/g, 'Math.log10(')
+          .replace(/sin\(/g, 'Math.sin((Math.PI/180)*')
+          .replace(/cos\(/g, 'Math.cos((Math.PI/180)*')
+          .replace(/tan\(/g, 'Math.tan((Math.PI/180)*')
+          .replace(/\^/g, '**')
+          .replace(/%/g, '/100');
+
+        const result = Function('"use strict"; return (' + sanitized + ')')();
+        if (typeof result === 'number' && Number.isFinite(result)) {
+          calcResultEl.textContent = Number(result.toFixed(10));
+        } else {
+          calcResultEl.textContent = 'خطأ';
+        }
+      } catch (_) {
+        calcResultEl.textContent = 'خطأ';
+      }
+    }
+
+    /* ===== 3. منطق الحافظة الذكية ===== */
+    const clipInput = document.getElementById('clipInput');
+    const clipList = document.getElementById('clipList');
+    const clipStatus = document.getElementById('clipStatus');
+    let clips = JSON.parse(localStorage.getItem('smart_clips_v1') || '[]');
+    let editingIndex = -1;
+
+    function saveClipsStorage() {
+      try { localStorage.setItem('smart_clips_v1', JSON.stringify(clips)); } catch (_) {}
+    }
+
+    function showClipStatus(msg) {
+      clipStatus.textContent = msg;
+      setTimeout(() => {
+        if (clipStatus.textContent === msg) clipStatus.textContent = '';
+      }, 2500);
+    }
+
+    function renderClips() {
+      clipList.innerHTML = '';
+      if (!clips.length) {
+        clipList.innerHTML = '<p style="color:#d0c3e0;font-size:0.9rem;">الحافظة فارغة حالياً. أضف نصاً لحفظه.</p>';
+        return;
+      }
+      clips.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'clip-item';
+        div.innerHTML = `
+          <div class="clip-text"></div>
+          <div class="clip-meta">
+            <span>${item.date}</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn" onclick="copyClip(${index})">نسخ</button>
+              <button class="btn" onclick="editClip(${index})">تعديل</button>
+              <button class="btn danger" onclick="deleteClip(${index})">حذف</button>
+            </div>
           </div>
-          <h3>${artist.name}</h3>
-          <span>${artist.songs.length} أغنية</span>
         `;
-        card.onclick = () => openArtist(artist);
-        artistsGrid.appendChild(card);
+        div.querySelector('.clip-text').textContent = item.text;
+        clipList.appendChild(div);
       });
     }
 
-    function openArtist(artist) {
-      currentArtist = artist;
-      selectedArtistName.textContent = artist.name;
-      artistsGrid.style.display = 'none';
-      songsView.style.display = 'block';
-      renderSongs();
-    }
-
-    function renderSongs() {
-      songsList.innerHTML = '';
-      if (!currentArtist) return;
-
-      currentArtist.songs.forEach((song, index) => {
-        const isActive = (audioPlayer.src.endsWith(song.url) && currentSongIndex === index);
-        const item = document.createElement('div');
-        item.className = `song-item ${isActive ? 'active' : ''}`;
-        item.innerHTML = `
-          <div class="song-info" onclick="playSong(${index})">
-            <div class="song-title">${song.title}</div>
-          </div>
-          <div class="song-actions">
-            <button class="icon-btn play-btn" onclick="playSong(${index})">تشغيل</button>
-            <a class="icon-btn" href="${song.url}" download>تحميل</a>
-          </div>
-        `;
-        songsList.appendChild(item);
-      });
-    }
-
-    function playSong(index) {
-      if (!currentArtist || !currentArtist.songs[index]) return;
-      currentSongIndex = index;
-      const song = currentArtist.songs[index];
-
-      audioPlayer.src = song.url;
-      audioPlayer.play().catch(() => {});
-
-      playerTitle.textContent = song.title;
-      playerArtist.textContent = currentArtist.name;
-      playerBar.classList.add('visible');
-      playPauseBtn.innerHTML = '&#10074;&#10074;';
-      renderSongs();
-    }
-
-    // التشغيل التلقائي للأغنية التالية عند الانتهاء
-    audioPlayer.addEventListener('ended', () => {
-      if (currentArtist && currentSongIndex < currentArtist.songs.length - 1) {
-        playSong(currentSongIndex + 1);
+    document.getElementById('saveClipBtn').onclick = () => {
+      const text = clipInput.value.trim();
+      if (!text) return showClipStatus('اكتب أو الصق نصاً أولاً.');
+      const now = new Date().toLocaleString('ar-EG');
+      if (editingIndex >= 0) {
+        clips[editingIndex] = { text, date: now };
+        editingIndex = -1;
+        document.getElementById('saveClipBtn').textContent = 'حفظ في الحافظة';
+        showClipStatus('تم تعديل النص وحفظه.');
       } else {
-        playPauseBtn.innerHTML = '&#9654;';
+        clips.unshift({ text, date: now });
+        showClipStatus('تم الحفظ في الحافظة.');
       }
-    });
-
-    playPauseBtn.onclick = () => {
-      if (audioPlayer.paused) {
-        audioPlayer.play();
-        playPauseBtn.innerHTML = '&#10074;&#10074;';
-      } else {
-        audioPlayer.pause();
-        playPauseBtn.innerHTML = '&#9654;';
-      }
+      clipInput.value = '';
+      saveClipsStorage();
+      renderClips();
     };
 
-    nextBtn.onclick = () => {
-      if (currentArtist && currentSongIndex < currentArtist.songs.length - 1) {
-        playSong(currentSongIndex + 1);
+    document.getElementById('pasteClipBtn').onclick = async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        clipInput.value = text;
+        showClipStatus('تم اللصق من حافظة الجهاز.');
+      } catch (_) {
+        showClipStatus('تعذر اللصق التلقائي — استخدم اللصق اليدوي داخل المربع.');
       }
     };
 
-    prevBtn.onclick = () => {
-      if (currentArtist && currentSongIndex > 0) {
-        playSong(currentSongIndex - 1);
+    document.getElementById('clearClipInputBtn').onclick = () => {
+      clipInput.value = '';
+      editingIndex = -1;
+      document.getElementById('saveClipBtn').textContent = 'حفظ في الحافظة';
+    };
+
+    window.copyClip = async (index) => {
+      const text = clips[index].text;
+      try {
+        await navigator.clipboard.writeText(text);
+        showClipStatus('تم نسخ النص.');
+      } catch (_) {
+        showClipStatus('تعذر النسخ التلقائي.');
       }
     };
 
-    // إيقاف الصوت والخروج من المشغل بعلامة X
-    closePlayerBtn.onclick = () => {
-      audioPlayer.pause();
-      audioPlayer.currentTime = 0;
-      audioPlayer.removeAttribute('src');
-      audioPlayer.load(); // إيقاف أي تحميل في الخلفية لتوفير البيانات
-      playerBar.classList.remove('visible');
-      currentSongIndex = -1;
-      renderSongs();
+    window.editClip = (index) => {
+      clipInput.value = clips[index].text;
+      editingIndex = index;
+      document.getElementById('saveClipBtn').textContent = 'تحديث النص';
+      clipInput.focus();
     };
 
-    backBtn.onclick = () => {
-      songsView.style.display = 'none';
-      artistsGrid.style.display = 'grid';
+    window.deleteClip = (index) => {
+      clips.splice(index, 1);
+      saveClipsStorage();
+      renderClips();
+      showClipStatus('تم حذف العنصر.');
     };
 
-    searchInput.addEventListener('input', (e) => {
-      if (songsView.style.display === 'block') {
-        songsView.style.display = 'none';
-        artistsGrid.style.display = 'grid';
-      }
-      renderArtists(e.target.value);
-    });
-
-    renderArtists();
+    renderClips();
   </script>
 </body>
 </html>
