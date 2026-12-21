@@ -60,6 +60,35 @@ body{position:relative}
 .on,.halo{animation:lit var(--lt) ease-in-out var(--dl) infinite}
 @keyframes lit{0%,12%{opacity:.12}35%,70%{opacity:1}92%,100%{opacity:.12}}
 
+/* زر صوت خلفية صغير جداً في الزاوية اليسرى العليا بدون توضيح */
+.audio-btn{
+  position:fixed;
+  top:12px;
+  left:12px;
+  z-index:40;
+  width:36px;
+  height:36px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:rgba(6,10,34,.85);
+  border:1.5px solid rgba(255,214,107,.6);
+  color:var(--gold);
+  font-size:1rem;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.45);
+  transition:transform .15s ease,background .15s ease,border-color .15s ease;
+}
+.audio-btn:hover{background:rgba(255,214,107,.24);border-color:var(--gold)}
+.audio-btn:active{transform:scale(.93)}
+.audio-btn.playing{
+  background:linear-gradient(180deg,#ffe699,#d99a26);
+  color:#1f1200;
+  border-color:#fff2bd;
+}
+
 .wrap{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:0 clamp(12px,3vw,20px) 104px}
 
 /* العنوان */
@@ -119,48 +148,7 @@ h1{
   content:"";position:absolute;inset:6px;border:1px dashed rgba(255,214,107,.28);
   border-radius:16px;pointer-events:none;
 }
-.welcome-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-}
-.welcome-copy{flex:1 1 auto;min-width:0}
-.welcome-copy p{font-size:clamp(1.15rem,2.8vw,1.38rem);line-height:1.85;color:#ffffff}
-
-/* زر صوت الخلفية مكان الزوار */
-.audio-btn{
-  flex:none;
-  min-width:108px;
-  min-height:62px;
-  display:inline-flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:3px;
-  background:rgba(255,214,107,.14);
-  border:1.5px solid rgba(255,214,107,.65);
-  border-radius:14px;
-  padding:8px 14px;
-  color:var(--gold);
-  font-family:var(--font-display);
-  font-size:1.05rem;
-  cursor:pointer;
-  transition:transform .15s ease,background .15s ease,border-color .15s ease;
-}
-.audio-btn:hover{
-  background:rgba(255,214,107,.26);
-  border-color:var(--gold);
-}
-.audio-btn:active{transform:scale(.96)}
-.audio-btn.playing{
-  background:linear-gradient(180deg,#ffe699,#d99a26);
-  color:#1f1200;
-  border-color:#fff2bd;
-  box-shadow:0 0 18px rgba(255,214,107,.4);
-}
-.audio-btn .ico{font-size:1.35rem;line-height:1}
-.audio-btn .lbl{font-size:.9rem;font-weight:700;white-space:nowrap}
+.welcome-card p{font-size:clamp(1.15rem,2.8vw,1.38rem);line-height:1.85;color:#ffffff}
 
 /* شبكة البطاقات المربعة */
 .tiles-grid{
@@ -353,6 +341,9 @@ h1{
   </defs>
 </svg>
 
+<button class="audio-btn" id="audioToggle" type="button" aria-pressed="false" aria-label="صوت الخلفية">🔇</button>
+<audio id="bgAudio" src="audio.mp3" preload="metadata" loop playsinline></audio>
+
 <div class="sky"></div>
 <div class="arabesque" aria-hidden="true"></div>
 <div id="stars"></div>
@@ -404,18 +395,8 @@ h1{
   </section>
 
   <section class="welcome-card" aria-label="بطاقة ترحيبية">
-    <div class="welcome-top">
-      <div class="welcome-copy">
-        <p>صُمِّم هذا الموقع ليكون رفيقاً يومياً واضحاً ومريحاً للعين يعينك على تلاوة القرآن الكريم، والمواظبة على الأذكار، والاستغفار والتسبيح، ومعرفة مواقيت الصلاة.</p>
-      </div>
-      <button class="audio-btn" id="audioToggle" type="button" aria-pressed="false" aria-label="تشغيل أو إيقاف صوت الخلفية">
-        <span class="ico" id="audioIcon">🔇</span>
-        <span class="lbl" id="audioLabel">صوت خلفية</span>
-      </button>
-    </div>
+    <p>صُمِّم هذا الموقع ليكون رفيقاً يومياً واضحاً ومريحاً للعين يعينك على تلاوة القرآن الكريم، والمواظبة على الأذكار، والاستغفار والتسبيح، ومعرفة مواقيت الصلاة.</p>
   </section>
-
-  <audio id="bgAudio" src="audio.mp3" preload="metadata" loop playsinline></audio>
 
   <section class="tiles-grid" aria-label="أقسام الموقع">
     <button class="tile" type="button" data-target="prayer">
@@ -541,8 +522,6 @@ var $=function(i){return document.getElementById(i)};
 /* صوت خلفية هادئ ومستمر */
 var bgAudio=$('bgAudio');
 var audioBtn=$('audioToggle');
-var audioIcon=$('audioIcon');
-var audioLabel=$('audioLabel');
 var BG_VOL=0.25;
 var wasPlayingBeforeHide=false;
 var fadeTimer=null;
@@ -553,8 +532,7 @@ function syncAudioUI(){
   var playing=!bgAudio.paused;
   audioBtn.classList.toggle('playing',playing);
   audioBtn.setAttribute('aria-pressed',playing?'true':'false');
-  audioIcon.textContent=playing?'🔊':'🔇';
-  audioLabel.textContent=playing?'الخلفية شغالة':'صوت خلفية';
+  audioBtn.textContent=playing?'🔊':'🔇';
 }
 
 function fadeVolume(target,ms,done){
@@ -575,10 +553,7 @@ audioBtn.addEventListener('click',function(){
     bgAudio.play().then(function(){
       fadeVolume(BG_VOL,450);
       syncAudioUI();
-    }).catch(function(){
-      audioLabel.textContent='تعذّر';
-      setTimeout(syncAudioUI,1500);
-    });
+    }).catch(syncAudioUI);
   }else{
     fadeVolume(0,250,function(){
       bgAudio.pause();
