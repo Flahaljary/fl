@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موقعي الشخصي</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      /* استبدل bg.webp باسم صورتك إذا قمت بتغييره */
+      background: url('bg.webp') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+    }
+
+    /* طبقة تظليل خفيفة لجعل النص واضحاً */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 30, 0.35);
+      z-index: 0;
+    }
+
+    /* البطاقة الزجاجية في المنتصف */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(20, 15, 35, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 40px 30px;
+      max-width: 450px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .card h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      color: #ff9de2;
+    }
+
+    .card p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      color: #f0e6f6;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(45deg, #ff5ea8, #ff9966);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="card">
+    <h1>أهلاً بك في موقعي</h1>
+    <p>هذه صفحتي الشخصية المستضافة على GitHub Pages. يمكنك تعديل هذا النص وإضافة روابطك ومشاريعك كما تحب.</p>
+    <a href="#" class="btn">تواصل معي</a>
+  </div>
+</body>
+</html>
