@@ -200,6 +200,8 @@ function show(){
     const back = el("button", "→ رجوع");
     back.onclick = () => history.back();
     $("cats").append(back, el("span", "📂 " + node.t));
+    // إذا كان هذا آخر مجلد (مادة دراسية)، اجلب ملفات المادة من API.
+    if (!node.c.length) return showSubject(node, q, mineTurn);
     $("list").replaceChildren(...node.c.filter(n => has(n.t, q)).map(nodeFolder));
   } else {
     // اعرض مجلدات المنهج السوداني مباشرة، دون مجلدات books.js.
