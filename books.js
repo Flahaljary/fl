@@ -1,8 +1,8 @@
 const books = [
   {"title":"كتاب-تكنولوجيا-المعلومات-والاتصالات-ثاني-متوسط-السودان-2027-pdf","author":"","cat":"تكنلوجيا","id":"1jkYHP50Fh4eseR2VnxLXgLy9-4FYXNJv"},
   {"title":"اوراق-عمل-تكنولوجيا-المعلومات-الثاني-المتوسط-السودان-pdf","author":"","cat":"تكنلوجيا","id":"1ySO222WgSKGY1q9_NohbbVEay9ljX6bw"},
-  {"title":"ورقة-عمل-التربية-التقنية-الثاني-المتوسط-المنهج-السوداني-الجديد-pdf","author":"","cat":"تربية وطنية","id":"1gTeA9O2BEPjJMeIWW-XY9kF-1NzEJifF"},
   {"title":"كتاب-التربية-الوطنية-الثاني-المتوسط-السودان-pdf-2027","author":"","cat":"تربية وطنية","id":"1awiU8cT2wYM65h-MxxWeNjYzNc4dZfBA"},
+  {"title":"ورقة-عمل-التربية-التقنية-الثاني-المتوسط-المنهج-السوداني-الجديد-pdf","author":"","cat":"فنية","id":"1gTeA9O2BEPjJMeIWW-XY9kF-1NzEJifF"},
   {"title":"فنية 2","author":"","cat":"فنية","id":"1GCTSryWLBoYTjl9RUo6cOWzbkqqnl0dC"},
   {"title":"علوم 2","author":"","cat":"علوم","id":"18E3GshzsN8HtSd9wbfQbK-Ybv37HJVMy"},
   {"title":"اوراق-عمل-العلوم-ثاني-متوسط-السودان-pdf","author":"","cat":"علوم","id":"1mRdDLugurw6Q5KFp85FHd7d-96jtENiH"},
