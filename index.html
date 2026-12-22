@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مكتبتي</title>
+<title>المكتبة</title>
 <style>
 
 *{box-sizing:border-box}
@@ -54,9 +54,9 @@ main p a{color:#9fc4ff}
 </head>
 <body>
 <header>
-  <h1>📚 مكتبتي</h1>
+  <h1>📚 المكتبه</h1>
   <div>اقرأ وحمّل الكتب مجاناً</div>
-  <input id="q" type="search" placeholder="ابحث في مجلدات المنهج السوداني">
+  <input id="q" type="search" placeholder="ابحث في مجلدات المنهج">
 </header>
 <nav id="cats"></nav>
 <main id="list"></main>
@@ -66,8 +66,29 @@ main p a{color:#9fc4ff}
 </div>
 <script src="sudan.js"></script>
 <script>
-// عرض المنهج السوداني فقط من sudan.js + واجهة المعلم التعليمي
-const API = "https://www.almualm.com/wp-json/almualm-app/v1";
+// إعدادات البروكسي الجديد (Cloudflare Worker)
+const PROXY_BASE = "https://cc-cczx.zxvxyz3.workers.dev";
+const API = PROXY_BASE + "/api";
+
+// حذف كلمة السودان / السوداني من جميع العناوين دون المساس بملف sudan.js
+const cleanTitle = text => String(text || "")
+  .replace(/السودانية|السودانيين|السوداني|السودان|سودانية|سوداني|سودان/g, "")
+  .replace(/\s*[-–—]\s*(?=[-–—]|$)/g, " ")
+  .replace(/\s{2,}/g, " ")
+  .replace(/^[-\s–—]+|[-\s–—]+$/g, "")
+  .trim();
+
+// تمرير روابط ملفات موقع المعلم عبر الوسيط لحماية عنوان IP للزوار
+function toProxyFile(url){
+  try {
+    const u = new URL(url, location.href);
+    if ((u.hostname === "www.almualm.com" || u.hostname === "almualm.com") && !u.pathname.startsWith("/wp-json/")) {
+      return PROXY_BASE + "/file?url=" + encodeURIComponent(u.href);
+    }
+  } catch {}
+  return url;
+}
+
 const nodes = new Map();   // كل صفوف ومواد المنهج
 (function index(n, parent){
   nodes.set(n.id, Object.assign(n, {parent}));
@@ -79,7 +100,7 @@ let turn = 0;      // لتجاهل الردود القديمة
 const cache = new Map();
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text || ""; if (cls) e.className = cls; return e; };
-const has = (text, q) => text.toLowerCase().includes(q.toLowerCase());
+const has = (text, q) => String(text || "").toLowerCase().includes(q.toLowerCase());
 
 function getJSON(path){
   if (!cache.has(path)) {
@@ -92,7 +113,7 @@ function getJSON(path){
 
 function folder(name, note, image, open){
   const f = el("button", "", "folder");
-  f.append(el("i", "📁"), el("b", name), el("small", note));
+  f.append(el("i", "📁"), el("b", cleanTitle(name)), el("small", note));
   f.onclick = open;
   return f;
 }
@@ -105,26 +126,26 @@ function go(newCat, newNode){
 const nodeFolder = n => folder(n.t, n.c.length ? "المجلدات: " + n.c.length : "كتب المادة", n.img, () => go(null, n));
 
 // بطاقة كتاب: driveId لكتب Google Drive، و url لأي رابط آخر
-function bookCard({title, author, driveId, url, cover}){
+function bookCard({title, author, driveId, url}){
+  const displayTitle = cleanTitle(title) || "كتاب";
+  const displayAuthor = cleanTitle(author);
   const card = el("div", "", "book"), face = el("div", "📘", "cover"), info = el("div", "", "info"), actions = el("div", "", "actions");
-  info.append(el("div", title), el("small", author));
+  info.append(el("div", displayTitle), el("small", displayAuthor));
   if (driveId || url) {
     const read = el("button", "قراءة"), link = el("button", "تحميل");
+    const finalUrl = url ? toProxyFile(url) : "";
     const downloadUrl = driveId
       ? "https://drive.usercontent.google.com/download?export=download&confirm=t&id=" + encodeURIComponent(driveId)
-      : url;
-    read.onclick = () => driveId ? openBook(title, driveId) : window.open(url, "_blank", "noopener");
-    link.onclick = () => downloadFile(downloadUrl, title, link);
+      : finalUrl;
+    read.onclick = () => driveId ? openBook(displayTitle, driveId) : window.open(finalUrl, "_blank", "noopener,noreferrer");
+    link.onclick = () => downloadFile(downloadUrl, displayTitle, link);
     actions.append(read, link);
   }
   card.append(face, info, actions);
   return card;
 }
 
-
 function downloadFile(url, title, button){
-  // لا نستخدم fetch هنا: خوادم الملفات الخارجية قد تمنع CORS فيظهر Failed to fetch.
-  // نمرر الرابط مباشرة إلى المتصفح ليعالج التنزيل وفق ترويسات المصدر وإعدادات Chrome.
   const a = el("a", "");
   a.href = url;
   a.target = "_blank";
@@ -155,7 +176,7 @@ function listOf(data){
 }
 function titleOf(f){
   const t = (f.title && f.title.rendered) || f.title || f.name;
-  return typeof t === "string" ? t : "ملف";
+  return cleanTitle(typeof t === "string" ? t : "ملف") || "ملف";
 }
 function rawBox(data){
   const d = el("details", "", "raw");
@@ -166,7 +187,7 @@ function rawBox(data){
 // بطاقة ملف من المنهج: إن لم يوجد الرابط في القائمة نطلب تفاصيل الملف
 function apiCard(f, subject){
   const holder = el("div", "", "slot");
-  const author = subject.t + " - " + subject.parent.t;
+  const author = cleanTitle(subject.t) + (subject.parent ? " - " + cleanTitle(subject.parent.t) : "");
   const draw = (links, detail) => {
     if (!links.length) {
       const card = bookCard({title: titleOf(f), author});
@@ -211,20 +232,20 @@ function show(){
   if (node) {
     const back = el("button", "→ رجوع");
     back.onclick = () => history.back();
-    $("cats").append(back, el("span", "📂 " + node.t));
+    $("cats").append(back, el("span", "📂 " + cleanTitle(node.t)));
     // إذا كان هذا آخر مجلد (مادة دراسية)، اجلب ملفات المادة من API.
     if (!node.c.length) return showSubject(node, q, mineTurn);
-    $("list").replaceChildren(...node.c.filter(n => has(n.t, q)).map(nodeFolder));
+    $("list").replaceChildren(...node.c.filter(n => has(cleanTitle(n.t), q)).map(nodeFolder));
   } else {
-    // اعرض مجلدات المنهج السوداني مباشرة، دون مجلدات books.js.
-    const folders = SUDAN.c.filter(n => has(n.t, q));
+    // اعرض مجلدات المنهج مباشرة
+    const folders = SUDAN.c.filter(n => has(cleanTitle(n.t), q));
     $("list").replaceChildren(...folders.map(nodeFolder));
     if (q) {
-      const subjects = [...nodes.values()].filter(n => !n.c.length && has(n.t + " " + n.parent.t, q));
-      $("list").replaceChildren(...subjects.map(n => folder(n.t, n.parent.t, n.img, () => go(null, n))));
+      const subjects = [...nodes.values()].filter(n => !n.c.length && has(cleanTitle(n.t) + " " + cleanTitle(n.parent ? n.parent.t : ""), q));
+      $("list").replaceChildren(...subjects.map(n => folder(n.t, n.parent ? cleanTitle(n.parent.t) : "", n.img, () => go(null, n))));
     }
   }
-  if (!( $("list").children.length)) $("list").append(el("p", "لا توجد نتائج"));
+  if (!($("list").children.length)) $("list").append(el("p", "لا توجد نتائج"));
 }
 
 function openBook(title, driveId){
@@ -232,7 +253,7 @@ function openBook(title, driveId){
   f.id = "frame";
   f.src = "https://drive.google.com/file/d/" + encodeURIComponent(driveId) + "/preview";
   $("holder").replaceChildren(f);
-  $("rtitle").textContent = title;
+  $("rtitle").textContent = cleanTitle(title);
   $("reader").hidden = false;
   document.body.style.overflow = "hidden";
   history.pushState({node: node && node.id, reading: true}, "");
