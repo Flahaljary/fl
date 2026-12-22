@@ -49,6 +49,12 @@ nav button{flex:none;font-size:.85rem;padding:6px 12px}
   .info{padding:8px;font-size:.85rem}
   .actions{flex-direction:row}
 }
+nav{justify-content:center}
+nav span{align-self:center;font-weight:bold}
+.folder{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 4px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff26;box-shadow:0 8px 32px #0006;color:#eaf2ff;font:inherit;font-size:.85rem;cursor:pointer;overflow-wrap:anywhere}
+.folder i{font-style:normal;font-size:2.6rem;line-height:1.2}
+.folder small{color:#a9bbe0}
+main>p{grid-column:1/-1;text-align:center}
 </style>
 </head>
 <body>
@@ -66,12 +72,28 @@ nav button{flex:none;font-size:.85rem;padding:6px 12px}
 <script src="books.js"></script>
 <script>
 // قائمة الكتب تأتي من الملف books.js
-let cat = "الكل";
+let cat = null;   // المجلد المفتوح
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text || ""; if (cls) e.className = cls; return e; };
 function show(){
   const q = $("q").value.trim();
-  const found = books.filter(b => (cat === "الكل" || b.cat === cat) && (b.title + " " + b.author).includes(q));
+  $("cats").replaceChildren();
+  if (cat !== null) {
+    const back = el("button", "→ كل المجلدات");
+    back.onclick = () => history.back();
+    $("cats").append(back, el("span", "📂 " + cat));
+  }
+  if (cat === null && !q) {
+    const names = [...new Set(books.map(b => b.cat))].sort((a, b) => a.localeCompare(b, "ar"));
+    $("list").replaceChildren(...names.map(name => {
+      const f = el("button", "", "folder"), icon = el("i", "📁");
+      f.append(icon, el("b", name), el("small", "عدد الكتب: " + books.filter(b => b.cat === name).length));
+      f.onclick = () => { cat = name; history.pushState({cat: name}, ""); show(); scrollTo(0, 0); };
+      return f;
+    }));
+    return;
+  }
+  const found = books.filter(b => (cat === null || b.cat === cat) && (b.title + " " + b.author).toLowerCase().includes(q.toLowerCase()));
   $("list").replaceChildren(...found.map(b => {
     const card = el("div", "", "book"), cover = el("div", b.title, "cover"), info = el("div", "", "info"), actions = el("div", "", "actions"), read = el("button", "قراءة"), link = el("a", "تحميل");
     const img = el("img");
@@ -88,11 +110,6 @@ function show(){
   }));
   if (!found.length) $("list").append(el("p", "لا توجد نتائج"));
 }
-["الكل", ...new Set(books.map(b => b.cat))].forEach(c => {
-  const btn = el("button", c, c === cat ? "on" : "");
-  btn.onclick = () => { cat = c; document.querySelectorAll("nav button").forEach(x => x.className = x === btn ? "on" : ""); show(); };
-  $("cats").append(btn);
-});
 function openBook(b){
   const f = el("iframe");
   f.id = "frame";
@@ -101,7 +118,7 @@ function openBook(b){
   $("rtitle").textContent = b.title;
   $("reader").hidden = false;
   document.body.style.overflow = "hidden";
-  history.pushState({reading:true}, "");
+  history.pushState({cat: cat, reading: true}, "");
 }
 function closeBook(){
   $("reader").hidden = true;
@@ -109,8 +126,9 @@ function closeBook(){
   document.body.style.overflow = "";
 }
 $("close").onclick = () => history.back();
-window.onpopstate = closeBook;
+window.onpopstate = e => { closeBook(); cat = e.state && e.state.cat != null ? e.state.cat : null; show(); };
 $("q").oninput = show;
+history.replaceState(null, "");
 show();
 </script>
 </body>
