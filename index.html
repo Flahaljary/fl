@@ -109,14 +109,57 @@ function bookCard({title, author, driveId, url, cover}){
   const card = el("div", "", "book"), face = el("div", "📘", "cover"), info = el("div", "", "info"), actions = el("div", "", "actions");
   info.append(el("div", title), el("small", author));
   if (driveId || url) {
-    const read = el("button", "قراءة"), link = el("a", "تحميل");
-    link.href = driveId ? "https://drive.usercontent.google.com/download?export=download&confirm=t&id=" + encodeURIComponent(driveId) : url;
-    if (!driveId) { link.target = "_blank"; link.rel = "noopener"; }
+    const read = el("button", "قراءة"), link = el("button", "تحميل");
+    const downloadUrl = driveId
+      ? "https://drive.usercontent.google.com/download?export=download&confirm=t&id=" + encodeURIComponent(driveId)
+      : url;
     read.onclick = () => driveId ? openBook(title, driveId) : window.open(url, "_blank", "noopener");
+    link.onclick = () => downloadFile(downloadUrl, title, link);
     actions.append(read, link);
   }
   card.append(face, info, actions);
   return card;
+}
+
+
+function safeFileName(name){
+  return (name || "ملف").replace(/[\\/:*?"<>|\x00-\x1f]/g, "_").trim() || "ملف";
+}
+async function downloadFile(url, title, button){
+  const oldText = button.textContent;
+  button.disabled = true;
+  button.textContent = "جارٍ التجهيز...";
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const blob = await response.blob();
+    const head = new Uint8Array(await blob.slice(0, 5).arrayBuffer());
+    const isPDF = head.length === 5 && head[0] === 37 && head[1] === 80 && head[2] === 68 && head[3] === 70 && head[4] === 45;
+    let filename = safeFileName(title);
+    if (isPDF) {
+      filename += ".pdf";
+    } else {
+      const disposition = response.headers.get("content-disposition") || "";
+      const match = disposition.match(/filename\*?=(?:UTF-8''|")?([^";]+)/i);
+      const ext = (match && match[1].split(".").pop()) || (blob.type.includes("word") ? "docx" : blob.type.includes("presentation") ? "pptx" : "bin");
+      filename += "." + ext.replace(/[^a-z0-9]/gi, "");
+      alert("الملف الذي وفره المصدر ليس PDF؛ سيتم تنزيله بصيغته الأصلية حتى لا يتلف. لتحويله إلى PDF يجب أن يوفر المصدر نسخة PDF.");
+    }
+    const objectUrl = URL.createObjectURL(blob);
+    const a = el("a");
+    a.href = objectUrl;
+    a.download = filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+  } catch (error) {
+    alert("تعذر تجهيز التنزيل من المصدر. سيتم فتح رابط الملف؛ إذا لم يبدأ التنزيل فتحقق من إعدادات التنزيل في المتصفح. " + error.message);
+    window.open(url, "_blank", "noopener");
+  } finally {
+    button.disabled = false;
+    button.textContent = oldText;
+  }
 }
 
 // ---- قراءة رد الواجهة ----
@@ -174,9 +217,6 @@ function apiCard(f, subject){
 
 async function showSubject(subject, q, mineTurn){
   $("list").replaceChildren(el("p", "جارٍ تحميل الكتب..."));
-  const site = el("a", "فتح صفحة المادة في الموقع الأصلي");
-  site.href = subject.l; site.target = "_blank"; site.rel = "noopener";
-  const footer = el("p"); footer.append(site);
   try {
     const data = await getJSON("/nodes/" + subject.id + "/files");
     if (mineTurn !== turn) return;
@@ -190,7 +230,6 @@ async function showSubject(subject, q, mineTurn){
     if (mineTurn !== turn) return;
     $("list").replaceChildren(el("p", "تعذر جلب الكتب: " + e.message));
   }
-  $("list").append(footer);
 }
 
 function show(){
