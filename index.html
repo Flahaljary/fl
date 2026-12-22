@@ -55,7 +55,7 @@ nav button{flex:none;font-size:.85rem;padding:6px 12px}
 <header>
   <h1>📚 مكتبتي</h1>
   <div>اقرأ وحمّل الكتب مجاناً</div>
-  <input id="q" type="search" placeholder="ابحث باسم الكتاب  ">
+  <input id="q" type="search" placeholder="ابحث باسم الكتاب أو المؤلف">
 </header>
 <nav id="cats"></nav>
 <main id="list"></main>
@@ -80,10 +80,9 @@ function show(){
     img.src = "https://drive.google.com/thumbnail?id=" + encodeURIComponent(b.id) + "&sz=w400";
     cover.append(img);
     info.append(el("div", b.title), el("small", b.author));
-    link.href = "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(b.id);
+    link.href = "https://drive.usercontent.google.com/download?export=download&confirm=t&id=" + encodeURIComponent(b.id);
     read.onclick = () => openBook(b);
     actions.append(read, link);
-    link.target = "_blank";
     card.append(cover, info, actions);
     return card;
   }));
