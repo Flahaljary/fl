@@ -55,6 +55,12 @@ nav span{align-self:center;font-weight:bold}
 .folder i{font-style:normal;font-size:2.6rem;line-height:1.2}
 .folder small{color:#a9bbe0}
 main>p{grid-column:1/-1;text-align:center}
+.folder img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.slot{display:contents}
+main>details{grid-column:1/-1}
+.raw{font-size:.7rem;margin:0 6px 6px}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;max-height:200px;overflow:auto}
+main p a{color:#93c5fd}
 </style>
 </head>
 <body>
@@ -70,55 +76,183 @@ main>p{grid-column:1/-1;text-align:center}
   <div id="holder" style="flex:1;display:flex"></div>
 </div>
 <script src="books.js"></script>
+<script src="sudan.js"></script>
 <script>
-// قائمة الكتب تأتي من الملف books.js
-let cat = null;   // المجلد المفتوح
+// كتبك تأتي من books.js (كما هي)، والمنهج السوداني من sudan.js + واجهة المعلم التعليمي
+const API = "https://www.almualm.com/wp-json/almualm-app/v1";
+const mine = typeof books !== "undefined" ? books : [];
+const nodes = new Map();   // كل صفوف ومواد المنهج
+(function index(n, parent){
+  nodes.set(n.id, Object.assign(n, {parent}));
+  n.c.forEach(x => index(x, n));
+})(SUDAN, null);
+
+let cat = null;    // مجلد من كتبك
+let node = null;   // مجلد من المنهج
+let turn = 0;      // لتجاهل الردود القديمة
+const cache = new Map();
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text || ""; if (cls) e.className = cls; return e; };
-function show(){
-  const q = $("q").value.trim();
-  $("cats").replaceChildren();
-  if (cat !== null) {
-    const back = el("button", "→ كل المجلدات");
-    back.onclick = () => history.back();
-    $("cats").append(back, el("span", "📂 " + cat));
+const has = (text, q) => text.toLowerCase().includes(q.toLowerCase());
+
+function getJSON(path){
+  if (!cache.has(path)) {
+    const p = fetch(API + path).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+    p.catch(() => cache.delete(path));
+    cache.set(path, p);
   }
-  if (cat === null && !q) {
-    const names = [...new Set(books.map(b => b.cat))].sort((a, b) => a.localeCompare(b, "ar"));
-    $("list").replaceChildren(...names.map(name => {
-      const f = el("button", "", "folder"), icon = el("i", "📁");
-      f.append(icon, el("b", name), el("small", "عدد الكتب: " + books.filter(b => b.cat === name).length));
-      f.onclick = () => { cat = name; history.pushState({cat: name}, ""); show(); scrollTo(0, 0); };
-      return f;
-    }));
-    return;
-  }
-  const found = books.filter(b => (cat === null || b.cat === cat) && (b.title + " " + b.author).toLowerCase().includes(q.toLowerCase()));
-  $("list").replaceChildren(...found.map(b => {
-    const card = el("div", "", "book"), cover = el("div", b.title, "cover"), info = el("div", "", "info"), actions = el("div", "", "actions"), read = el("button", "قراءة"), link = el("a", "تحميل");
-    const img = el("img");
-    img.loading = "lazy"; img.alt = "";
-    img.onerror = () => img.remove();
-    img.src = "https://drive.google.com/thumbnail?id=" + encodeURIComponent(b.id) + "&sz=w400";
-    cover.append(img);
-    info.append(el("div", b.title), el("small", b.author));
-    link.href = "https://drive.usercontent.google.com/download?export=download&confirm=t&id=" + encodeURIComponent(b.id);
-    read.onclick = () => openBook(b);
-    actions.append(read, link);
-    card.append(cover, info, actions);
-    return card;
-  }));
-  if (!found.length) $("list").append(el("p", "لا توجد نتائج"));
+  return cache.get(path);
 }
-function openBook(b){
+
+function folder(name, note, image, open){
+  const f = el("button", "", "folder");
+  if (image) {
+    const img = el("img");
+    img.loading = "lazy"; img.alt = ""; img.src = image;
+    img.onerror = () => img.replaceWith(el("i", "📁"));
+    f.append(img);
+  } else f.append(el("i", "📁"));
+  f.append(el("b", name), el("small", note));
+  f.onclick = open;
+  return f;
+}
+function go(newCat, newNode){
+  cat = newCat; node = newNode;
+  history.pushState({cat, node: node && node.id}, "");
+  $("q").value = "";
+  show(); scrollTo(0, 0);
+}
+const nodeFolder = n => folder(n.t, n.c.length ? "المجلدات: " + n.c.length : "كتب المادة", n.img, () => go(null, n));
+
+// بطاقة كتاب: driveId لكتب Google Drive، و url لأي رابط آخر
+function bookCard({title, author, driveId, url, cover}){
+  const card = el("div", "", "book"), face = el("div", title, "cover"), info = el("div", "", "info"), actions = el("div", "", "actions");
+  const src = cover || (driveId && "https://drive.google.com/thumbnail?id=" + encodeURIComponent(driveId) + "&sz=w400");
+  if (src) {
+    const img = el("img");
+    img.loading = "lazy"; img.alt = ""; img.onerror = () => img.remove(); img.src = src;
+    face.append(img);
+  }
+  info.append(el("div", title), el("small", author));
+  if (driveId || url) {
+    const read = el("button", "قراءة"), link = el("a", "تحميل");
+    link.href = driveId ? "https://drive.usercontent.google.com/download?export=download&confirm=t&id=" + encodeURIComponent(driveId) : url;
+    if (!driveId) { link.target = "_blank"; link.rel = "noopener"; }
+    read.onclick = () => driveId ? openBook(title, driveId) : window.open(url, "_blank", "noopener");
+    actions.append(read, link);
+  }
+  card.append(face, info, actions);
+  return card;
+}
+
+// ---- قراءة رد الواجهة ----
+const driveIdOf = u => /(?:drive|docs)\.(?:google|usercontent\.google)\.com/.test(u) ? (u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/) || [])[1] : undefined;
+function findLinks(obj, out = []){
+  if (!obj || typeof obj !== "object") return out;
+  for (const [key, val] of Object.entries(obj)) {
+    if (typeof val === "string" && /^https?:\/\//i.test(val)) {
+      const image = /\.(png|jpe?g|webp|gif|svg)(\?|$)/i.test(val);
+      const file = /\.(pdf|docx?|pptx?|zip|rar)(\?|$)|drive\.google|drive\.usercontent|mediafire/i.test(val) || /download|file|pdf|attachment/i.test(key);
+      if (!image && file && !out.includes(val)) out.push(val);
+    } else if (typeof val === "object") findLinks(val, out);
+  }
+  return out;
+}
+function listOf(data){
+  if (Array.isArray(data)) return data;
+  for (const k of ["files", "items", "data", "results"]) if (data && Array.isArray(data[k])) return data[k];
+  return [];
+}
+function titleOf(f){
+  const t = (f.title && f.title.rendered) || f.title || f.name;
+  return typeof t === "string" ? t : "ملف";
+}
+function rawBox(data){
+  const d = el("details", "", "raw");
+  d.append(el("summary", "البيانات الخام"), el("pre", JSON.stringify(data, null, 2)));
+  return d;
+}
+
+// بطاقة ملف من المنهج: إن لم يوجد الرابط في القائمة نطلب تفاصيل الملف
+function apiCard(f, subject){
+  const holder = el("div", "", "slot");
+  const author = subject.t + " - " + subject.parent.t;
+  const draw = (links, detail) => {
+    if (!links.length) {
+      const card = bookCard({title: titleOf(f), author});
+      card.append(rawBox(detail));
+      holder.replaceChildren(card);
+      return;
+    }
+    holder.replaceChildren(...links.map((u, i) => bookCard({
+      title: titleOf(f) + (links.length > 1 ? " (" + (i + 1) + ")" : ""),
+      author, driveId: driveIdOf(u), url: u
+    })));
+  };
+  const links = findLinks(f);
+  if (links.length || !f.id) draw(links, f);
+  else {
+    holder.append(bookCard({title: titleOf(f), author: "جارٍ التحميل..."}));
+    getJSON("/files/" + f.id).then(d => draw(findLinks(d), d), e => draw([], {error: e.message}));
+  }
+  return holder;
+}
+
+async function showSubject(subject, q, mineTurn){
+  $("list").replaceChildren(el("p", "جارٍ تحميل الكتب..."));
+  const site = el("a", "فتح صفحة المادة في الموقع الأصلي");
+  site.href = subject.l; site.target = "_blank"; site.rel = "noopener";
+  const footer = el("p"); footer.append(site);
+  try {
+    const data = await getJSON("/nodes/" + subject.id + "/files");
+    if (mineTurn !== turn) return;
+    const files = listOf(data).filter(f => has(titleOf(f), q));
+    $("list").replaceChildren(...files.map(f => apiCard(f, subject)));
+    if (!files.length) {
+      $("list").append(el("p", "لا توجد ملفات"));
+      if (!q) $("list").append(rawBox(data));
+    }
+  } catch (e) {
+    if (mineTurn !== turn) return;
+    $("list").replaceChildren(el("p", "تعذر جلب الكتب: " + e.message));
+  }
+  $("list").append(footer);
+}
+
+function show(){
+  const q = $("q").value.trim(), mineTurn = ++turn;
+  $("cats").replaceChildren();
+  if (cat !== null || node) {
+    const back = el("button", "→ رجوع");
+    back.onclick = () => history.back();
+    $("cats").append(back, el("span", "📂 " + (node ? node.t : cat)));
+  }
+  if (node && !node.c.length) return showSubject(node, q, mineTurn);
+  if (node) {
+    $("list").replaceChildren(...node.c.filter(n => has(n.t, q)).map(nodeFolder));
+  } else if (cat === null && !q) {
+    const names = [...new Set(mine.map(b => b.cat))].sort((a, b) => a.localeCompare(b, "ar"));
+    $("list").replaceChildren(nodeFolder(SUDAN), ...names.map(name =>
+      folder(name, "عدد الكتب: " + mine.filter(b => b.cat === name).length, null, () => go(name, null))));
+  } else {
+    const found = mine.filter(b => (cat === null || b.cat === cat) && has(b.title + " " + b.author, q));
+    const subjects = cat === null ? [...nodes.values()].filter(n => !n.c.length && has(n.t + " " + n.parent.t, q)) : [];
+    $("list").replaceChildren(
+      ...subjects.map(n => folder(n.t, n.parent.t, n.img, () => go(null, n))),
+      ...found.map(b => bookCard({title: b.title, author: b.author, driveId: b.id})));
+  }
+  if (!$("list").children.length) $("list").append(el("p", "لا توجد نتائج"));
+}
+
+function openBook(title, driveId){
   const f = el("iframe");
   f.id = "frame";
-  f.src = "https://drive.google.com/file/d/" + encodeURIComponent(b.id) + "/preview";
+  f.src = "https://drive.google.com/file/d/" + encodeURIComponent(driveId) + "/preview";
   $("holder").replaceChildren(f);
-  $("rtitle").textContent = b.title;
+  $("rtitle").textContent = title;
   $("reader").hidden = false;
   document.body.style.overflow = "hidden";
-  history.pushState({cat: cat, reading: true}, "");
+  history.pushState({cat, node: node && node.id, reading: true}, "");
 }
 function closeBook(){
   $("reader").hidden = true;
@@ -126,7 +260,13 @@ function closeBook(){
   document.body.style.overflow = "";
 }
 $("close").onclick = () => history.back();
-window.onpopstate = e => { closeBook(); cat = e.state && e.state.cat != null ? e.state.cat : null; show(); };
+window.onpopstate = e => {
+  closeBook();
+  const s = e.state || {};
+  cat = s.cat != null ? s.cat : null;
+  node = s.node ? nodes.get(s.node) : null;
+  show();
+};
 $("q").oninput = show;
 history.replaceState(null, "");
 show();
