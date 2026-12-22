@@ -6,63 +6,69 @@
 <title>مكتبتي</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f6f1e7;color:#2b2118}
-header{background:#17423a;color:#fff;text-align:center;padding:40px 16px}
-header h1{margin:0 0 8px;font-size:2rem}
-#q{width:100%;max-width:480px;margin-top:18px;padding:12px 16px;border:0;border-radius:30px;font:inherit}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px}
-nav button{border:1px solid #17423a;background:none;color:#17423a;border-radius:20px;padding:7px 16px;font:inherit;cursor:pointer}
-nav button.on{background:#17423a;color:#fff}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1000px;margin:auto;padding:0 16px 40px}
-.book{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #0002;display:flex;flex-direction:column}
-.cover{aspect-ratio:2/3;background:#8a5a3b;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:bold;position:relative}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.info{padding:10px;flex:1}
-.info small{color:#776}
-.book a{display:block;text-align:center;background:#c8892f;color:#fff;text-decoration:none;padding:10px}
+body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:#eaf2ff;background:#050b1f}
+header{text-align:center;padding:24px 16px}
+#q{width:100%;max-width:460px;margin-top:12px;padding:10px 16px;border-radius:24px;border:1px solid #fff3;background:#fff1;color:#fff;font:inherit}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 16px 16px}
+nav button{border:1px solid #fff3;background:#fff1;color:#fff;border-radius:18px;padding:6px 14px;cursor:pointer}
+nav button.on{background:#2563eb}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:1000px;margin:auto;padding:0 16px 32px}
+.book{border:1px solid #fff2;border-radius:14px;background:#fff1;padding:10px;display:flex;flex-direction:column;gap:8px}
+.book small{color:#a9bbe0}
+.btns{display:flex;gap:6px;margin-top:auto}
+.btns a,.btns button{flex:1;text-align:center;padding:8px;border-radius:10px;border:0;background:#2563eb;color:#fff;text-decoration:none;cursor:pointer;font-size:.9rem}
+.btns a{background:#0f766e}
+#reader{position:fixed;inset:0;background:#050b1ff2;display:none;flex-direction:column;z-index:99}
+#reader iframe{flex:1;border:0;width:100%}
 </style>
 </head>
 <body>
 <header>
-  <h1>📚 مكتبتي</h1>
-  <div>اقرأ وحمّل الكتب مجاناً</div>
-  <input id="q" type="search" placeholder="ابحث باسم الكتاب أو المؤلف">
+  <h1>مكتبتي</h1>
+  <input id="q" type="search" placeholder="ابحث باسم الكتاب">
 </header>
 <nav id="cats"></nav>
 <main id="list"></main>
+<div id="reader">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0b1533">
+    <span id="rtitle"></span>
+    <button onclick="document.getElementById('reader').style.display='none'">إغلاق</button>
+  </div>
+  <iframe id="rframe"></iframe>
+</div>
+<script src="books.js"></script>
 <script>
-// أضف كتبك هنا: سطر لكل كتاب
-// id هو الجزء الموجود بين /d/ و /view في رابط الكتاب على Drive
-const books = [
-  {title:"اسم الكتاب الأول",  author:"المؤلف", cat:"روايات", id:"1Go2cTXA25WKG-0YyoYDpbwc-Bro-MMqh"},
-  {title:"اسم الكتاب الثاني", author:"المؤلف", cat:"تاريخ",  id:"ضع_المعرف_هنا"},
-  {title:"اسم الكتاب الثالث", author:"المؤلف", cat:"علوم",   id:"ضع_المعرف_هنا"},
-];
+const data = typeof books !== "undefined" ? books : [];
 let cat = "الكل";
 const $ = id => document.getElementById(id);
-const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text || ""; if (cls) e.className = cls; return e; };
 function show(){
-  const q = $("q").value.trim();
-  const found = books.filter(b => (cat === "الكل" || b.cat === cat) && (b.title + " " + b.author).includes(q));
-  $("list").replaceChildren(...found.map(b => {
-    const card = el("div", "", "book"), cover = el("div", b.title, "cover"), info = el("div", "", "info"), link = el("a", "قراءة / تحميل");
-    const img = el("img");
-    img.loading = "lazy"; img.alt = "";
-    img.onerror = () => img.remove();
-    img.src = "https://drive.google.com/thumbnail?id=" + encodeURIComponent(b.id) + "&sz=w400";
-    cover.append(img);
-    info.append(el("div", b.title), el("small", b.author));
-    link.href = "https://drive.google.com/file/d/" + encodeURIComponent(b.id) + "/view";
-    link.target = "_blank";
-    card.append(cover, info, link);
-    return card;
-  }));
-  if (!found.length) $("list").append(el("p", "لا توجد نتائج"));
+  const q = $("q").value.trim().toLowerCase();
+  const list = data.filter(b => (cat === "الكل" || b.cat === cat) && ((b.title||"")+" "+(b.author||"")).toLowerCase().includes(q));
+  $("list").innerHTML = list.map(b => {
+    const preview = "https://drive.google.com/file/d/" + encodeURIComponent(b.id) + "/preview";
+    const dl = "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(b.id);
+    const title = (b.title || "كتاب").replace(/'/g,"");
+    return `<div class="book">
+      <strong>${b.title || "كتاب"}</strong>
+      <small>${b.author || ""}</small>
+      <div class="btns">
+        <button onclick="openBook('${preview}','${title}')">قراءة</button>
+        <a href="${dl}" target="_blank" rel="noopener noreferrer">تحميل</a>
+      </div>
+    </div>`;
+  }).join("") || "<p>لا توجد نتائج</p>";
 }
-["الكل", ...new Set(books.map(b => b.cat))].forEach(c => {
-  const btn = el("button", c, c === cat ? "on" : "");
-  btn.onclick = () => { cat = c; document.querySelectorAll("nav button").forEach(x => x.className = x === btn ? "on" : ""); show(); };
-  $("cats").append(btn);
+function openBook(url, title){
+  $("rtitle").textContent = title;
+  $("rframe").src = url;
+  $("reader").style.display = "flex";
+}
+["الكل", ...new Set(data.map(b => b.cat || "عام"))].forEach(c => {
+  const btn = document.createElement("button");
+  btn.textContent = c;
+  if (c === cat) btn.className = "on";
+  btn.onclick = () => { cat = c; document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on")); btn.classList.add("on"); show(); };
+  $("cats").appendChild(btn);
 });
 $("q").oninput = show;
 show();
