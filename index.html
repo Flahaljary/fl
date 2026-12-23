@@ -3,53 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>معرض الصور المرن</title>
+  <title>معرض الصور</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body {
+    body, html {
       width: 100%;
-      min-height: 100%;
+      height: 100%;
       background: #111;
-      overflow-x: hidden;
-      overflow-y: auto;
+      overflow: hidden;
       font-family: system-ui, -apple-system, sans-serif;
     }
 
     #gallery {
-      width: 100%;
-      min-height: 100dvh;
+      width: 100vw;
+      height: 100vh;
       display: grid;
-      gap: 6px;
-      padding: 6px;
-      align-items: center;
-      justify-items: center;
+      gap: 0;
+      padding: 0;
+      grid-auto-flow: dense;
     }
 
     .photo-card {
       position: relative;
+      overflow: hidden;
       cursor: pointer;
-      background: #181818;
-      border-radius: 6px;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px;
+      background: #111;
+      border-radius: 0;
     }
 
     .photo-card img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
       display: block;
-      transition: transform 0.2s ease;
+      transform: scale(1.08);
+      transition: transform 0.25s ease;
+    }
+
+    .photo-card:hover {
+      z-index: 10;
     }
 
     .photo-card:hover img {
-      transform: scale(1.02);
+      transform: scale(1.12);
     }
 
     .empty-state {
@@ -74,9 +71,7 @@
       justify-content: center;
     }
 
-    .modal.active {
-      display: flex;
-    }
+    .modal.active { display: flex; }
 
     .modal img {
       max-width: 96vw;
@@ -89,19 +84,19 @@
       position: fixed;
       bottom: 22px;
       left: 22px;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.72);
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
       user-select: none;
       padding: 8px 14px;
       border-radius: 6px;
-      background: rgba(180, 30, 30, 0.5);
+      background: rgba(180, 30, 30, 0.35);
     }
   </style>
 </head>
 <body>
-  <div id="emptyState" class="empty-state">ارفع الصور (مثل 1.jpg إلى 100.jpg) بجانب index.html</div>
+  <div id="emptyState" class="empty-state">ارفع الصور من 1.jpg إلى 100.jpg بجانب index.html</div>
   <div id="gallery"></div>
 
   <div id="modal" class="modal" onclick="closeModal()">
@@ -112,7 +107,7 @@
   <script>
     const TOTAL_IMAGES = 100;
     const IMAGE_EXT = "jpg";
-    const CANDIDATE_IMAGES = Array.from(
+    const LOCAL_IMAGES = Array.from(
       { length: TOTAL_IMAGES },
       (_, i) => `${i + 1}.${IMAGE_EXT}`
     );
@@ -121,45 +116,21 @@
     const HIDDEN_KEY = "hidden_local_photos_v1";
 
     let hiddenSet = new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY) || "[]"));
-    let availableImages = [];
     let currentItem = null;
 
-    function probeImage(name) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve({ name, ratio: img.naturalWidth / (img.naturalHeight || 1) });
-        img.onerror = () => resolve(null);
-        img.src = `./${name}`;
-      });
-    }
-
-    async function discoverImages() {
-      const candidates = CANDIDATE_IMAGES.filter((name) => !hiddenSet.has(name));
-      const results = await Promise.all(candidates.map(probeImage));
-      availableImages = results
-        .filter(Boolean)
-        .map((item) => ({ id: item.name, src: `./${item.name}`, ratio: item.ratio }));
-      renderGallery();
-    }
-
-    function computeColumns(viewportWidth, count) {
-      if (count <= 1) return 1;
-      if (count === 2) return 2;
-      if (viewportWidth < 520) return Math.min(count, 2);
-      if (viewportWidth < 860) return Math.min(count, 3);
-      if (viewportWidth < 1280) return Math.min(count, 5);
-      return Math.min(count, 6);
+    function getPhotos() {
+      return LOCAL_IMAGES
+        .filter((name) => !hiddenSet.has(name))
+        .map((name) => ({ id: name, src: "./" + name }));
     }
 
     function renderGallery() {
       const gallery = document.getElementById("gallery");
       const empty = document.getElementById("emptyState");
-      const photos = availableImages.filter((p) => !hiddenSet.has(p.id));
+      const photos = getPhotos();
 
       gallery.innerHTML = "";
-      const count = photos.length;
-
-      if (!count) {
+      if (!photos.length) {
         empty.style.display = "flex";
         gallery.style.display = "none";
         return;
@@ -168,21 +139,17 @@
       empty.style.display = "none";
       gallery.style.display = "grid";
 
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-
+      const count = photos.length;
       if (count === 1) {
-        gallery.style.height = "100dvh";
         gallery.style.gridTemplateColumns = "1fr";
         gallery.style.gridTemplateRows = "1fr";
-        appendPhoto(gallery, photos[0], null);
+        appendPhoto(gallery, photos[0], 1, 1);
         return;
       }
 
       if (count === 2) {
-        gallery.style.height = "100dvh";
-        const isVertical = vw >= vh;
-        const split = Math.floor(Math.random() * 20) + 40;
+        const isVertical = Math.random() > 0.5;
+        const split = Math.floor(Math.random() * 36) + 32;
         if (isVertical) {
           gallery.style.gridTemplateColumns = `${split}% ${100 - split}%`;
           gallery.style.gridTemplateRows = "1fr";
@@ -190,37 +157,36 @@
           gallery.style.gridTemplateColumns = "1fr";
           gallery.style.gridTemplateRows = `${split}% ${100 - split}%`;
         }
-        photos.forEach((p) => appendPhoto(gallery, p, null));
+        photos.forEach((p) => appendPhoto(gallery, p, 1, 1));
         return;
       }
 
-      const cols = computeColumns(vw, count);
-      const colWidth = (vw - 12 - (cols - 1) * 6) / cols;
-
-      gallery.style.height = "auto";
-      gallery.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
-      gallery.style.gridAutoRows = "auto";
+      const cols = Math.min(12, Math.max(4, Math.ceil(Math.sqrt(count) * 2.4)));
+      const rows = Math.min(12, Math.max(4, Math.ceil(count / (cols / 2)) * 2));
+      gallery.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      gallery.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
 
       const shuffled = [...photos].sort(() => Math.random() - 0.5);
-
       shuffled.forEach((p) => {
-        const canSpanTwo = cols >= 3 && Math.random() > 0.72;
-        const span = canSpanTwo ? 2 : 1;
-        const boxWidth = colWidth * span + (span - 1) * 6;
-        const targetHeight = Math.max(120, Math.min(440, Math.round(boxWidth / (p.ratio || 1))));
-        appendPhoto(gallery, p, span, targetHeight);
+        const r = Math.random();
+        let colSpan = 1, rowSpan = 1;
+        if (r > 0.78 && count <= 25) {
+          colSpan = Math.min(cols, Math.floor(Math.random() * 2) + 2);
+          rowSpan = Math.min(rows, Math.floor(Math.random() * 2) + 2);
+        } else if (r > 0.5) {
+          colSpan = Math.min(cols, 2);
+        } else if (r > 0.25) {
+          rowSpan = Math.min(rows, 2);
+        }
+        appendPhoto(gallery, p, colSpan, rowSpan);
       });
     }
 
-    function appendPhoto(container, photo, span = 1, height = null) {
+    function appendPhoto(container, photo, colSpan, rowSpan) {
       const card = document.createElement("div");
       card.className = "photo-card";
-      if (span > 1) {
-        card.style.gridColumn = `span ${span}`;
-      }
-      if (height) {
-        card.style.height = `${height}px`;
-      }
+      card.style.gridColumn = `span ${colSpan}`;
+      card.style.gridRow = `span ${rowSpan}`;
       card.onclick = () => {
         currentItem = photo;
         document.getElementById("modalImg").src = photo.src;
@@ -230,7 +196,7 @@
       const img = document.createElement("img");
       img.src = photo.src;
       img.loading = "eager";
-      img.decoding = "async";
+      img.onerror = () => card.remove();
       card.appendChild(img);
       container.appendChild(card);
     }
@@ -255,13 +221,7 @@
       renderGallery();
     }
 
-    let resizeTimer;
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(renderGallery, 120);
-    });
-
-    discoverImages();
+    renderGallery();
   </script>
 </body>
 </html>
