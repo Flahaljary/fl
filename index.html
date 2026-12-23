@@ -3,1324 +3,1077 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مزرعة الخير | دجاج طازج وبيض بلدي</title>
-  <meta name="description" content="متجر مزرعة الخير لبيع الدجاج الطازج والبيض البلدي والعضوي يومياً بتغذية طبيعية وتوصيل سريع." />
-  <meta property="og:title" content="مزرعة الخير | دجاج طازج وبيض بلدي" />
-  <meta property="og:description" content="اطلب الدجاج الطازج والبيض البلدي يومياً مباشرة من المزرعة إلى منزلك." />
-  <meta property="og:type" content="website" />
+  <meta name="description" content="رفيقي في رمضان: موقع إسلامي يضم التاريخ الهجري والميلادي، مواقيت الصلاة للخرطوم ومكة المكرمة، المصحف الشريف، الأدعية والأذكار، ومسبحة واستغفار تفاعلي." />
+  <meta name="theme-color" content="#0f3d2e" />
+  <title>رفيقي في رمضان</title>
 
+  <!-- خطوط عربية ومصحفية -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #faf7f2;
+      --primary: #0f3d2e;
+      --primary-light: #1a5c46;
+      --gold: #c9a24b;
+      --gold-soft: #f5ebd1;
+      --bg: #f8f6f0;
       --surface: #ffffff;
-      --primary: #1e4631;
-      --primary-hover: #163525;
-      --accent: #d98a1c;
-      --accent-soft: #fdf3e3;
-      --text: #1f2421;
-      --muted: #5c665f;
-      --border: #e7e1d7;
-      --danger: #b42318;
+      --text: #1c2824;
+      --muted: #5c6b65;
+      --border: #e3dfd2;
       --radius: 16px;
-      --shadow: 0 10px 30px rgba(30, 70, 49, 0.08);
-      --transition: 0.22s ease;
+      --shadow: 0 8px 24px rgba(15, 61, 46, 0.07);
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      font-family: "Tajawal", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
+      background-image: radial-gradient(rgba(201, 162, 75, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--text);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    button, input, textarea {
-      font-family: inherit;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #09261d 100%);
+      color: #ffffff;
+      padding: 1.5rem 1rem 2rem;
+      border-bottom: 4px solid var(--gold);
+      position: relative;
+      overflow: hidden;
     }
 
     .container {
-      width: min(1160px, 92%);
-      margin-inline: auto;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1rem;
     }
 
-    /* Header */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(250, 247, 242, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
+    .hero-top {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.85rem 0;
+      text-align: center;
+      gap: 0.75rem;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--primary);
-    }
-
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      flex-shrink: 0;
-    }
-
-    .nav {
-      display: none;
-      gap: 1.5rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .nav a:hover {
-      color: var(--primary);
-    }
-
-    .cart-btn {
+    .brand-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: var(--primary);
-      color: #fff;
-      border: none;
+      background: rgba(201, 162, 75, 0.18);
+      border: 1px solid rgba(201, 162, 75, 0.5);
+      color: #f6e1aa;
+      padding: 0.3rem 0.9rem;
       border-radius: 999px;
-      padding: 0.55rem 1.1rem;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: background var(--transition), transform var(--transition);
+      font-size: 0.88rem;
+      font-weight: 500;
     }
 
-    .cart-btn:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    .cart-badge {
-      background: var(--accent);
-      color: #fff;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 999px;
-      display: inline-grid;
-      place-items: center;
-      font-size: 0.8rem;
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
       font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.3px;
     }
 
-    /* Hero */
-    .hero {
-      padding: 2.5rem 0 3.5rem;
+    .subtitle {
+      color: #d6e2dc;
+      font-size: 1rem;
+      max-width: 600px;
     }
 
-    .hero-grid {
-      display: grid;
-      gap: 2rem;
-      align-items: center;
+    .dates-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
     }
 
-    .hero-tag {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: #9a5d07;
+    .date-pill {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.55rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .date-pill strong {
+      color: #f6d57a;
+      margin-left: 0.35rem;
+    }
+
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-inner {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.75rem 1rem;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
       font-weight: 700;
-      font-size: 0.85rem;
-      padding: 0.35rem 0.9rem;
+      padding: 0.55rem 1.1rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.1rem);
-      line-height: 1.2;
+    .tab-btn:hover {
+      border-color: var(--gold);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    main {
+      flex: 1;
+      padding: 1.75rem 0 3rem;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.4rem;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 1rem;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 1.6rem;
-      max-width: 52ch;
-    }
-
-    .hero-actions {
       display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 24px;
+      background: var(--gold);
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* مواقيت الصلاة */
+    .city-switch {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
       flex-wrap: wrap;
+    }
+
+    .city-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .city-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--primary);
+    }
+
+    .prayers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 0.85rem;
     }
 
-    .btn-primary, .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.8rem 1.5rem;
-      border-radius: 12px;
+    .prayer-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .prayer-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .prayer-name {
+      font-size: 1rem;
       font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .prayer-time {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      direction: ltr;
+    }
+
+    .note-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.9rem;
+    }
+
+    /* المصحف */
+    .quran-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+    }
+
+    select, input[type="search"] {
+      font-family: inherit;
       font-size: 0.98rem;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all var(--transition);
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+
+    select {
+      min-width: 220px;
+      flex: 1;
+    }
+
+    select:focus, input[type="search"]:focus {
+      border-color: var(--gold);
     }
 
     .btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.65rem 1.25rem;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
+      background: var(--primary-light);
     }
 
-    .btn-secondary {
-      background: var(--surface);
+    .btn-outline {
+      background: transparent;
       color: var(--primary);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--primary);
-    }
-
-    .hero-media {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      aspect-ratio: 4 / 3;
-      background: #e9e2d6;
-    }
-
-    .hero-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* Features */
-    .features {
-      padding: 1rem 0 3rem;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-    }
-
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.85rem;
-    }
-
-    .feature-icon {
-      width: 42px;
-      height: 42px;
+      border: 1px solid var(--primary);
       border-radius: 12px;
-      background: var(--accent-soft);
-      display: grid;
-      place-items: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
-    }
-
-    .feature-card h3 {
-      font-size: 1rem;
-      color: var(--primary);
-      margin-bottom: 0.2rem;
-    }
-
-    .feature-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* Products */
-    .products-section {
-      padding: 2rem 0 4rem;
-    }
-
-    .section-head {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      color: var(--primary);
-      font-weight: 800;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .filter-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.9rem;
+      padding: 0.6rem 1.1rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all var(--transition);
     }
 
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .btn-outline:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
     }
 
-    .search-input {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.5rem 1.1rem;
-      font-size: 0.92rem;
-      min-width: 220px;
-      color: var(--text);
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--primary);
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 1.35rem;
-    }
-
-    .product-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .mushaf-page {
+      background: #fffdf7;
+      border: 2px solid #dfd3b0;
       border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform var(--transition), box-shadow var(--transition);
+      padding: 1.5rem 1.25rem;
+      box-shadow: inset 0 0 25px rgba(201, 162, 75, 0.08);
     }
 
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
+    .surah-header {
+      text-align: center;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      color: var(--primary);
     }
 
-    .product-img-wrap {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      background: #efeae0;
-      overflow: hidden;
+    .surah-header h3 {
+      font-family: "Amiri Quran", serif;
+      font-size: 1.8rem;
+      font-weight: 400;
     }
 
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
+    .basmala {
+      font-family: "Amiri Quran", serif;
+      text-align: center;
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin: 0.5rem 0 1.25rem;
     }
 
-    .product-card:hover .product-img-wrap img {
-      transform: scale(1.04);
+    .ayahs-container {
+      font-family: "Amiri Quran", serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      line-height: 2.5;
+      text-align: justify;
+      color: #161f1c;
     }
 
-    .product-badge {
-      position: absolute;
-      top: 0.75rem;
-      right: 0.75rem;
-      background: rgba(30, 70, 49, 0.92);
-      color: #fff;
+    .ayah-num {
+      display: inline-block;
+      font-family: "Tajawal", sans-serif;
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.25rem 0.65rem;
+      color: var(--primary);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
       border-radius: 999px;
+      padding: 0.05rem 0.5rem;
+      margin: 0 0.25rem;
+      vertical-align: middle;
     }
 
-    .product-body {
-      padding: 1.1rem;
+    /* الأدعية والأذكار */
+    .filter-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .dhikr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .dhikr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 1.2rem;
       display: flex;
       flex-direction: column;
-      flex: 1;
-      gap: 0.45rem;
+      justify-content: space-between;
+      gap: 0.9rem;
     }
 
-    .product-title {
+    .dhikr-category {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--gold-soft);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    .dhikr-text {
       font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--text);
+      font-weight: 500;
+      line-height: 1.9;
     }
 
-    .product-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      flex: 1;
-    }
-
-    .product-meta {
+    .dhikr-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 0.65rem;
       gap: 0.5rem;
+      border-top: 1px dashed var(--border);
+      padding-top: 0.75rem;
     }
 
-    .price {
-      font-size: 1.1rem;
-      font-weight: 800;
+    .count-badge {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .count-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.45rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .count-btn.done {
+      background: #2f7d5b;
+    }
+
+    /* المسبحة والاستغفار التفاعلي */
+    .tasbih-wrapper {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .tasbih-phrase {
+      font-family: "Amiri Quran", serif;
+      font-size: 2rem;
       color: var(--primary);
+      margin: 0.75rem 0;
+      min-height: 3.2rem;
     }
 
-    .unit {
-      font-size: 0.8rem;
+    .counter-circle {
+      width: 190px;
+      height: 190px;
+      margin: 1.25rem auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at top, var(--primary-light), var(--primary));
+      border: 6px solid var(--gold);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 12px 30px rgba(15, 61, 46, 0.25);
+      transition: transform 0.1s ease;
+    }
+
+    .counter-circle:active {
+      transform: scale(0.95);
+    }
+
+    .counter-number {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .counter-label {
+      font-size: 0.92rem;
+      color: #f6e1aa;
+      margin-top: 0.35rem;
+    }
+
+    .tasbih-stats {
+      display: flex;
+      justify-content: space-around;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    .tasbih-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .loading-state {
+      text-align: center;
+      padding: 2rem 1rem;
       color: var(--muted);
       font-weight: 600;
     }
 
-    .add-btn {
-      background: var(--accent-soft);
-      color: #8a5305;
-      border: 1px solid #f0d7ae;
-      border-radius: 10px;
-      padding: 0.45rem 0.9rem;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all var(--transition);
-      white-space: nowrap;
-    }
-
-    .add-btn:hover {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 3rem 1rem;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-    }
-
-    /* About */
-    .about-section {
-      padding: 3.5rem 0;
+    footer {
       background: var(--primary);
-      color: #f4f7f5;
-    }
-
-    .about-grid {
-      display: grid;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    .about-section h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      margin-bottom: 0.85rem;
-    }
-
-    .about-section p {
-      color: rgba(244, 247, 245, 0.86);
-      max-width: 60ch;
-    }
-
-    .about-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .stat-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 1rem;
+      color: #dce6e1;
       text-align: center;
-    }
-
-    .stat-box strong {
-      display: block;
-      font-size: 1.4rem;
-      color: #f5b654;
-    }
-
-    .stat-box span {
-      font-size: 0.82rem;
-      color: rgba(244, 247, 245, 0.82);
-    }
-
-    /* Footer */
-    .footer {
-      padding: 2rem 0;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
+      padding: 1.25rem 1rem;
       font-size: 0.9rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Cart Drawer */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 90;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity var(--transition);
-    }
-
-    .overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: min(420px, 100%);
-      background: var(--surface);
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      transform: translateX(-100%);
-      transition: transform 0.28s ease;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.18);
-    }
-
-    .drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.1rem 1.25rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .drawer-head h2 {
-      font-size: 1.15rem;
-      color: var(--primary);
-    }
-
-    .close-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      font-size: 1.1rem;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .cart-item {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.65rem;
-    }
-
-    .cart-item img {
-      width: 58px;
-      height: 58px;
-      border-radius: 10px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .cart-item-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .cart-item-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cart-item-price {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .remove-btn {
-      background: transparent;
-      border: none;
-      color: var(--danger);
-      cursor: pointer;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 0.25rem;
-    }
-
-    .drawer-foot {
-      border-top: 1px solid var(--border);
-      padding: 1rem 1.25rem;
-      background: #fcfaf6;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.94rem;
-      margin-bottom: 0.35rem;
-      color: var(--muted);
-    }
-
-    .summary-total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin: 0.6rem 0 0.9rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .checkout-form {
-      display: grid;
-      gap: 0.6rem;
-    }
-
-    .checkout-form input,
-    .checkout-form textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.55rem 0.75rem;
-      font-size: 0.9rem;
-      background: #fff;
-    }
-
-    .checkout-form input:focus,
-    .checkout-form textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .whatsapp-btn {
-      width: 100%;
-      background: #1d8f4a;
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 0.78rem 1rem;
-      font-weight: 800;
-      font-size: 0.98rem;
-      cursor: pointer;
-      margin-top: 0.3rem;
-      transition: background var(--transition);
-    }
-
-    .whatsapp-btn:hover {
-      background: #16733b;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
-      background: var(--primary);
-      color: #fff;
-      padding: 0.7rem 1.15rem;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      box-shadow: var(--shadow);
-      z-index: 120;
-      opacity: 0;
-      transform: translateY(14px);
-      pointer-events: none;
-      transition: all var(--transition);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
+      border-top: 3px solid var(--gold);
+      margin-top: auto;
     }
 
     @media (min-width: 768px) {
-      .nav {
-        display: flex;
+      .hero-top {
+        padding: 1rem 0;
       }
-
-      .hero-grid {
-        grid-template-columns: 1.05fr 0.95fr;
-      }
-
-      .section-head {
-        flex-direction: row;
-        align-items: flex-end;
-        justify-content: space-between;
-      }
-
-      .about-grid {
-        grid-template-columns: 1.2fr 0.8fr;
+      .nav-inner {
+        justify-content: center;
       }
     }
   </style>
 </head>
 <body>
-
-  <header class="header">
-    <div class="container header-inner">
-      <a href="#" class="brand" aria-label="الرئيسية - مزرعة الخير">
-        <span class="brand-icon" aria-hidden="true">🥚</span>
-        <span>مزرعة الخير</span>
-      </a>
-
-      <nav class="nav" aria-label="التنقل الرئيسي">
-        <a href="#products">المنتجات</a>
-        <a href="#features">مميزاتنا</a>
-        <a href="#about">عن المزرعة</a>
-      </nav>
-
-      <button type="button" class="cart-btn" id="openCartBtn" aria-label="فتح سلة التسوق">
-        <span>السلة</span>
-        <span class="cart-badge" id="cartCount">0</span>
-      </button>
+  <header>
+    <div class="container hero-top">
+      <div class="brand-badge">رمضان مبارك • اللهم بلغنا ليلة القدر</div>
+      <h1>رفيقي في رمضان</h1>
+      <p class="subtitle">رفيقك الإيماني اليومي لمواقيت الصلاة، تلاوة المصحف الشريف، الأذكار، والاستغفار والتسبيح التفاعلي.</p>
+      <div class="dates-bar" aria-live="polite">
+        <div class="date-pill"><strong>التاريخ الهجري:</strong> <span id="hijri-date">جاري التحميل...</span></div>
+        <div class="date-pill"><strong>التاريخ الميلادي:</strong> <span id="gregorian-date">جاري التحميل...</span></div>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="hero-tag">طازج من المزرعة يومياً</span>
-          <h1>دجاج طازج وبيض بلدي طبيعي لباب بيتك</h1>
-          <p>نوفر لك أفضل أنواع الدجاج المذبوح طازجاً والبيض البلدي العضوي المجموع يومياً، بتغذية طبيعية نظيفة وتوصيل سريع ومبرد.</p>
-          <div class="hero-actions">
-            <a href="#products" class="btn-primary">تصفح المنتجات</a>
-            <a href="#about" class="btn-secondary">تعرف علينا</a>
-          </div>
-        </div>
+  <nav aria-label="الأقسام الرئيسية">
+    <div class="container nav-inner">
+      <button class="tab-btn active" data-tab="prayers">مواقيت الصلاة</button>
+      <button class="tab-btn" data-tab="quran">المصحف الشريف</button>
+      <button class="tab-btn" data-tab="adhkar">الأدعية والأذكار</button>
+      <button class="tab-btn" data-tab="tasbih">الاستغفار والتسبيح</button>
+    </div>
+  </nav>
 
-        <div class="hero-media">
-          <img
-            src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=1000&q=80"
-            alt="بيض بلدي طازج داخل طبق ريفي"
-            loading="eager"
-            decoding="async"
-            onerror="handleImgError(this, 'بيض بلدي طازج')"
-          />
+  <main class="container">
+    <!-- قسم مواقيت الصلاة -->
+    <section id="prayers" class="section active" aria-labelledby="prayers-heading">
+      <h2 id="prayers-heading" class="section-title">مواقيت الصلاة (الخرطوم ومكة المكرمة)</h2>
+      <div class="card">
+        <div class="city-switch" role="tablist" aria-label="اختيار المدينة">
+          <button class="city-btn active" data-city="khartoum" type="button">الخرطوم، السودان</button>
+          <button class="city-btn" data-city="makkah" type="button">مكة المكرمة، السعودية</button>
+        </div>
+        <div id="prayers-grid" class="prayers-grid">
+          <div class="loading-state">جاري جلب مواقيت الصلاة...</div>
+        </div>
+        <p class="note-text" id="prayer-method-note"></p>
+      </div>
+    </section>
+
+    <!-- قسم المصحف الشريف -->
+    <section id="quran" class="section" aria-labelledby="quran-heading">
+      <h2 id="quran-heading" class="section-title">المصحف الشريف (مصحف المدينة المنورة - رواية حفص)</h2>
+      <div class="card">
+        <div class="quran-controls">
+          <select id="surah-select" aria-label="اختر السورة">
+            <option value="">جاري تحميل قائمة السور...</option>
+          </select>
+          <button id="load-surah-btn" class="btn-primary" type="button">عرض السورة</button>
+        </div>
+        <div id="mushaf-container" class="mushaf-page">
+          <div class="loading-state">اختر سورة لعرض آياتها بالرسم العثماني.</div>
         </div>
       </div>
     </section>
 
-    <section class="features" id="features">
-      <div class="container features-grid">
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🌿</div>
-          <div>
-            <h3>تغذية طبيعية</h3>
-            <p>أعلاف نباتية نظيفة خالية من الهرمونات والمواد الحافظة.</p>
-          </div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">❄️</div>
-          <div>
-            <h3>طازج يومياً</h3>
-            <p>يُجمع البيض ويُجهّز الدجاج في نفس يوم الطلب.</p>
-          </div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🚚</div>
-          <div>
-            <h3>توصيل سريع</h3>
-            <p>توصيل منظم مباشرة إلى منزلك أو متجرك.</p>
-          </div>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">✅</div>
-          <div>
-            <h3>نظافة وجودة</h3>
-            <p>إشراف مستمر وتغليف محكم يحافظ على النكهة والطزاجة.</p>
-          </div>
-        </div>
+    <!-- قسم الأدعية والأذكار -->
+    <section id="adhkar" class="section" aria-labelledby="adhkar-heading">
+      <h2 id="adhkar-heading" class="section-title">الأدعية والأذكار</h2>
+      <div class="filter-pills" id="adhkar-filters">
+        <button class="tab-btn active" data-filter="all" type="button">الكل</button>
+        <button class="tab-btn" data-filter="رمضان" type="button">أدعية رمضان</button>
+        <button class="tab-btn" data-filter="الصباح والمساء" type="button">الصباح والمساء</button>
+        <button class="tab-btn" data-filter="جوامع الدعاء" type="button">جوامع الدعاء</button>
       </div>
+      <div id="adhkar-grid" class="dhikr-grid"></div>
     </section>
 
-    <section class="products-section" id="products">
-      <div class="container">
-        <div class="section-head">
-          <h2>منتجاتنا الطازجة</h2>
-          <div class="toolbar">
-            <div class="filters" role="group" aria-label="تصفية المنتجات">
-              <button type="button" class="filter-btn active" data-category="all">الكل</button>
-              <button type="button" class="filter-btn" data-category="chicken">دجاج طازج</button>
-              <button type="button" class="filter-btn" data-category="eggs">بيض</button>
-              <button type="button" class="filter-btn" data-category="cuts">أجزاء الدجاج</button>
-            </div>
-            <input
-              type="search"
-              id="searchInput"
-              class="search-input"
-              placeholder="ابحث عن منتج..."
-              aria-label="ابحث عن منتج"
-            />
-          </div>
+    <!-- قسم التسبيح والاستغفار التفاعلي -->
+    <section id="tasbih" class="section" aria-labelledby="tasbih-heading">
+      <h2 id="tasbih-heading" class="section-title">الاستغفار والتسبيح التفاعلي</h2>
+      <div class="card tasbih-wrapper">
+        <label for="tasbih-select" style="display:block; margin-bottom:0.5rem; font-weight:700; color:var(--primary);">اختر الذكر:</label>
+        <select id="tasbih-select" style="width:100%;">
+          <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
+          <option value="سبحان الله وبحمده">سبحان الله وبحمده</option>
+          <option value="سبحان الله العظيم">سبحان الله العظيم</option>
+          <option value="الحمد لله">الحمد لله</option>
+          <option value="الله أكبر">الله أكبر</option>
+          <option value="لا إله إلا الله وحده لا شريك له">لا إله إلا الله وحده لا شريك له</option>
+          <option value="اللهم صلِّ وسلم على نبينا محمد">اللهم صلِّ وسلم على نبينا محمد</option>
+        </select>
+
+        <div id="tasbih-phrase" class="tasbih-phrase">أستغفر الله العظيم وأتوب إليه</div>
+
+        <button id="counter-circle" class="counter-circle" type="button" aria-label="اضغط للتسبيح">
+          <span id="counter-number" class="counter-number">0</span>
+          <span class="counter-label">اضغط للتسبيح</span>
+        </button>
+
+        <div class="tasbih-stats">
+          <div>الهدف الحالي: <strong id="target-display">33</strong></div>
+          <div>الإجمالي المحفوظ: <strong id="total-saved">0</strong></div>
         </div>
 
-        <div class="products-grid" id="productsGrid"></div>
-      </div>
-    </section>
-
-    <section class="about-section" id="about">
-      <div class="container about-grid">
-        <div>
-          <h2>عن مزرعة الخير</h2>
-          <p>نؤمن بأن الغذاء الصحي يبدأ من المصدر. في مزرعة الخير نعتني بالطيور في بيئة نظيفة وصحية لضمان وصول دجاج طازج وبيض بلدي غني بالقيمة الغذائية إلى مائدتك كل يوم.</p>
-        </div>
-        <div class="about-stats">
-          <div class="stat-box">
-            <strong>+500</strong>
-            <span>عميل سعيد</span>
-          </div>
-          <div class="stat-box">
-            <strong>100%</strong>
-            <span>إنتاج طازج</span>
-          </div>
-          <div class="stat-box">
-            <strong>يومياً</strong>
-            <span>تجميع وتوصيل</span>
-          </div>
+        <div class="tasbih-actions">
+          <button id="reset-current" class="btn-outline" type="button">تصفير العداد</button>
+          <button id="change-target" class="btn-primary" type="button">تبديل الهدف (33 / 100)</button>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© <span id="year"></span> مزرعة الخير للدواجن والبيض. جميع الحقوق محفوظة.</span>
-      <span>ساعات العمل: يومياً من 7 صباحاً حتى 8 مساءً</span>
+  <footer>
+    <div class="container">
+      <p>رفيقي في رمضان — صدقة جارية ورفيق يومي للطاعة. نسألكم الدعاء.</p>
     </div>
   </footer>
 
-  <!-- Cart Drawer -->
-  <div class="overlay" id="overlay"></div>
-  <aside class="drawer" id="cartDrawer" aria-label="سلة التسوق">
-    <div class="drawer-head">
-      <h2>سلة التسوق</h2>
-      <button type="button" class="close-btn" id="closeCartBtn" aria-label="إغلاق السلة">✕</button>
-    </div>
-
-    <div class="drawer-body" id="cartItems"></div>
-
-    <div class="drawer-foot">
-      <div class="summary-row">
-        <span>المجموع الفرعي</span>
-        <span id="subtotalText">0</span>
-      </div>
-      <div class="summary-row">
-        <span>رسوم التوصيل</span>
-        <span id="deliveryText">0</span>
-      </div>
-      <div class="summary-total">
-        <span>الإجمالي</span>
-        <span id="totalText">0</span>
-      </div>
-
-      <form class="checkout-form" id="checkoutForm">
-        <input type="text" id="customerName" placeholder="الاسم الكامل" required />
-        <input type="tel" id="customerPhone" placeholder="رقم الهاتف" required />
-        <input type="text" id="customerAddress" placeholder="العنوان / الحي" required />
-        <textarea id="customerNotes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
-        <button type="submit" class="whatsapp-btn">إرسال الطلب عبر واتساب</button>
-      </form>
-    </div>
-  </aside>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
-    // عدّل رقم الواتساب (مع رمز الدولة بدون +) والعملة ورسوم التوصيل حسب متجرك
-    const STORE_CONFIG = {
-      whatsappNumber: "249967455555",
-      currency: "ج.س",
-      deliveryFee: 3000
-    };
+    (function () {
+      "use strict";
 
-    const PRODUCTS = [
-      {
-        id: "chk-whole",
-        title: "دجاج بلدي كامل طازج",
-        category: "chicken",
-        badge: "الأكثر طلباً",
-        price: 18500,
-        unit: "كجم",
-        desc: "دجاج كامل مذبوح ومجهز يومياً، نظيف وجاهز للطبخ أو الشواء.",
-        image: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: "chk-organic",
-        title: "دجاج مزرعة طبيعي",
-        category: "chicken",
-        badge: "طازج",
-        price: 16500,
-        unit: "حبة",
-        desc: "تربية طبيعية بأعلاف نباتية، لحم طري وطعم ممتاز.",
-        image: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: "egg-tray-30",
-        title: "طبق بيض بلدي (30 بيضة)",
-        category: "eggs",
-        badge: "توفير",
-        price: 12000,
-        unit: "طبق",
-        desc: "بيض بلدي طازج مجموع صباح كل يوم بعناية وتغليف آمن.",
-        image: "https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: "egg-brown-15",
-        title: "بيض بني عضوي (15 بيضة)",
-        category: "eggs",
-        badge: "عضوي",
-        price: 6800,
-        unit: "عبوة",
-        desc: "بيض بني عالي الجودة بقشرة قوية وصفار غني طبيعي.",
-        image: "https://images.unsplash.com/photo-1569288052389-dac9b01c9c05?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: "cut-breast",
-        title: "صدور دجاج فيليه",
-        category: "cuts",
-        badge: "جاهز للطبخ",
-        price: 21000,
-        unit: "كجم",
-        desc: "صدور دجاج صافية ومنزوعة العظم، مثالية للوجبات الصحية.",
-        image: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: "cut-wings",
-        title: "أجنحة وأفخاذ دجاج طازجة",
-        category: "cuts",
-        badge: "مناسب للشواء",
-        price: 15000,
-        unit: "كجم",
-        desc: "قطع طازجة ومنظفة بعناية ومناسبة للشواء أو القلي.",
-        image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80"
-      }
-    ];
+      /* 1. التنقل بين الأقسام */
+      const tabButtons = document.querySelectorAll("nav .tab-btn");
+      const sections = document.querySelectorAll("main .section");
 
-    let activeCategory = "all";
-    let searchQuery = "";
-    let cart = loadCart();
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          sections.forEach((s) => s.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(targetId).classList.add("active");
+        });
+      });
 
-    const productsGrid = document.getElementById("productsGrid");
-    const cartCount = document.getElementById("cartCount");
-    const cartItems = document.getElementById("cartItems");
-    const subtotalText = document.getElementById("subtotalText");
-    const deliveryText = document.getElementById("deliveryText");
-    const totalText = document.getElementById("totalText");
-    const cartDrawer = document.getElementById("cartDrawer");
-    const overlay = document.getElementById("overlay");
-    const toast = document.getElementById("toast");
+      /* 2. التاريخ الميلادي والهجري */
+      const gregorianEl = document.getElementById("gregorian-date");
+      const hijriEl = document.getElementById("hijri-date");
+      const now = new Date();
 
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    function handleImgError(imgEl, label) {
-      const safeLabel = String(label || "صورة المنتج").replace(/[<>&"']/g, "");
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-        <rect width="800" height="600" fill="#efeae0"/>
-        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#1e4631" font-family="Arial, sans-serif" font-size="34" font-weight="bold">${safeLabel}</text>
-      </svg>`;
-      imgEl.onerror = null;
-      imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    function formatPrice(value) {
-      return `${Number(value).toLocaleString("en-US")} ${STORE_CONFIG.currency}`;
-    }
-
-    function loadCart() {
       try {
-        const saved = JSON.parse(localStorage.getItem("farm_cart_v1") || "[]");
-        return Array.isArray(saved) ? saved : [];
-      } catch {
-        return [];
+        gregorianEl.textContent = new Intl.DateTimeFormat("ar-SA-u-ca-gregory", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(now);
+      } catch (e) {
+        gregorianEl.textContent = now.toLocaleDateString("ar");
       }
-    }
 
-    function saveCart() {
-      localStorage.setItem("farm_cart_v1", JSON.stringify(cart));
-    }
+      try {
+        hijriEl.textContent = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(now);
+      } catch (e) {
+        hijriEl.textContent = "—";
+      }
 
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(showToast.timer);
-      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2000);
-    }
+      /* 3. مواقيت الصلاة للخرطوم ومكة المكرمة */
+      const cityButtons = document.querySelectorAll(".city-btn");
+      const prayersGrid = document.getElementById("prayers-grid");
+      const prayerMethodNote = document.getElementById("prayer-method-note");
 
-    function renderProducts() {
-      productsGrid.textContent = "";
-      const query = searchQuery.trim().toLowerCase();
+      const citiesConfig = {
+        khartoum: {
+          name: "الخرطوم",
+          city: "Khartoum",
+          country: "Sudan",
+          method: 5 // الهيئة العامة للمساحة (مناسبة للسودان ومصر)
+        },
+        makkah: {
+          name: "مكة المكرمة",
+          city: "Makkah",
+          country: "Saudi Arabia",
+          method: 4 // أم القرى
+        }
+      };
 
-      const filtered = PRODUCTS.filter((p) => {
-        const matchCat = activeCategory === "all" || p.category === activeCategory;
-        const matchText = !query || p.title.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
-        return matchCat && matchText;
+      const prayerLabels = [
+        { key: "Fajr", label: "الفجر" },
+        { key: "Sunrise", label: "الشروق" },
+        { key: "Dhuhr", label: "الظهر" },
+        { key: "Asr", label: "العصر" },
+        { key: "Maghrib", label: "المغرب" },
+        { key: "Isha", label: "العشاء" }
+      ];
+
+      function formatTime12(timeStr) {
+        if (!timeStr) return "--:--";
+        const clean = timeStr.split(" ")[0];
+        const parts = clean.split(":");
+        let h = parseInt(parts[0], 10);
+        const m = parts[1];
+        const period = h >= 12 ? "م" : "ص";
+        h = h % 12 || 12;
+        return h + ":" + m + " " + period;
+      }
+
+      async function loadPrayerTimes(cityKey) {
+        const cfg = citiesConfig[cityKey];
+        prayersGrid.innerHTML = "";
+        const loading = document.createElement("div");
+        loading.className = "loading-state";
+        loading.textContent = "جاري جلب مواقيت الصلاة لـ " + cfg.name + "...";
+        prayersGrid.appendChild(loading);
+
+        try {
+          const url = "https://api.aladhan.com/v1/timingsByCity?city=" +
+            encodeURIComponent(cfg.city) +
+            "&country=" + encodeURIComponent(cfg.country) +
+            "&method=" + cfg.method;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("Network error");
+          const data = await res.json();
+          const timings = data.data.timings;
+
+          prayersGrid.innerHTML = "";
+          prayerLabels.forEach((p) => {
+            const item = document.createElement("div");
+            item.className = "prayer-item";
+
+            const nameEl = document.createElement("div");
+            nameEl.className = "prayer-name";
+            nameEl.textContent = p.label;
+
+            const timeEl = document.createElement("div");
+            timeEl.className = "prayer-time";
+            timeEl.textContent = formatTime12(timings[p.key]);
+
+            item.appendChild(nameEl);
+            item.appendChild(timeEl);
+            prayersGrid.appendChild(item);
+          });
+
+          if (data.data.date && data.data.date.hijri) {
+            const h = data.data.date.hijri;
+            hijriEl.textContent = h.day + " " + h.month.ar + " " + h.year + " هـ";
+          }
+
+          prayerMethodNote.textContent = "المصدر: خدمة Aladhan — طريقة الحساب: " + data.data.meta.method.name + ".";
+        } catch (err) {
+          prayersGrid.innerHTML = "";
+          const errorDiv = document.createElement("div");
+          errorDiv.className = "loading-state";
+          errorDiv.textContent = "تعذر جلب المواقيت حالياً. تأكد من اتصالك بالإنترنت ثم حاول مجدداً.";
+          prayersGrid.appendChild(errorDiv);
+        }
+      }
+
+      cityButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          cityButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          loadPrayerTimes(btn.dataset.city);
+        });
       });
 
-      if (!filtered.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = "لا توجد منتجات مطابقة لبحثك حالياً.";
-        productsGrid.appendChild(empty);
-        return;
+      loadPrayerTimes("khartoum");
+
+      /* 4. المصحف الشريف (مصحف المدينة المنورة - رواية حفص عن عاصم) */
+      const surahSelect = document.getElementById("surah-select");
+      const loadSurahBtn = document.getElementById("load-surah-btn");
+      const mushafContainer = document.getElementById("mushaf-container");
+
+      async function loadSurahList() {
+        try {
+          const res = await fetch("https://api.alquran.cloud/v1/surah");
+          if (!res.ok) throw new Error("Failed");
+          const data = await res.json();
+          surahSelect.innerHTML = "";
+          data.data.forEach((s) => {
+            const opt = document.createElement("option");
+            opt.value = s.number;
+            opt.textContent = s.number + " - " + s.name + " (" + s.numberOfAyahs + " آية)";
+            surahSelect.appendChild(opt);
+          });
+          loadSurah(1);
+        } catch (err) {
+          surahSelect.innerHTML = '<option value="1">تعذر تحميل القائمة</option>';
+        }
       }
 
-      filtered.forEach((product) => {
-        const card = document.createElement("article");
-        card.className = "product-card";
+      async function loadSurah(surahNumber) {
+        if (!surahNumber) return;
+        mushafContainer.innerHTML = "";
+        const loading = document.createElement("div");
+        loading.className = "loading-state";
+        loading.textContent = "جاري جلب السورة بالرسم العثماني...";
+        mushafContainer.appendChild(loading);
 
-        const imgWrap = document.createElement("div");
-        imgWrap.className = "product-img-wrap";
+        try {
+          const res = await fetch("https://api.alquran.cloud/v1/surah/" + encodeURIComponent(surahNumber) + "/quran-uthmani");
+          if (!res.ok) throw new Error("Failed");
+          const data = await res.json();
+          const surah = data.data;
 
-        const img = document.createElement("img");
-        img.src = product.image;
-        img.alt = product.title;
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.addEventListener("error", () => handleImgError(img, product.title));
+          mushafContainer.innerHTML = "";
 
-        const badge = document.createElement("span");
-        badge.className = "product-badge";
-        badge.textContent = product.badge;
+          const header = document.createElement("div");
+          header.className = "surah-header";
+          const title = document.createElement("h3");
+          title.textContent = surah.name;
+          const meta = document.createElement("small");
+          meta.textContent = (surah.revelationType === "Meccan" ? "مكية" : "مدنية") + " • عدد آياتها: " + surah.numberOfAyahs;
+          header.appendChild(title);
+          header.appendChild(meta);
+          mushafContainer.appendChild(header);
 
-        imgWrap.append(img, badge);
+          if (surah.number !== 1 && surah.number !== 9) {
+            const basmala = document.createElement("div");
+            basmala.className = "basmala";
+            basmala.textContent = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+            mushafContainer.appendChild(basmala);
+          }
 
-        const body = document.createElement("div");
-        body.className = "product-body";
+          const ayahsDiv = document.createElement("div");
+          ayahsDiv.className = "ayahs-container";
 
-        const title = document.createElement("h3");
-        title.className = "product-title";
-        title.textContent = product.title;
+          surah.ayahs.forEach((a) => {
+            let text = a.text;
+            if (surah.number !== 1 && surah.number !== 9 && a.numberInSurah === 1) {
+              text = text.replace("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ", "");
+            }
+            const spanText = document.createTextNode(text + " ");
+            ayahsDiv.appendChild(spanText);
 
-        const desc = document.createElement("p");
-        desc.className = "product-desc";
-        desc.textContent = product.desc;
+            const numSpan = document.createElement("span");
+            numSpan.className = "ayah-num";
+            numSpan.textContent = a.numberInSurah;
+            ayahsDiv.appendChild(numSpan);
+            ayahsDiv.appendChild(document.createTextNode(" "));
+          });
 
-        const meta = document.createElement("div");
-        meta.className = "product-meta";
-
-        const priceWrap = document.createElement("div");
-        const price = document.createElement("div");
-        price.className = "price";
-        price.textContent = formatPrice(product.price);
-        const unit = document.createElement("div");
-        unit.className = "unit";
-        unit.textContent = `لكل ${product.unit}`;
-        priceWrap.append(price, unit);
-
-        const addBtn = document.createElement("button");
-        addBtn.type = "button";
-        addBtn.className = "add-btn";
-        addBtn.textContent = "+ أضف للسلة";
-        addBtn.addEventListener("click", () => addToCart(product.id));
-
-        meta.append(priceWrap, addBtn);
-        body.append(title, desc, meta);
-        card.append(imgWrap, body);
-        productsGrid.appendChild(card);
-      });
-    }
-
-    function addToCart(productId) {
-      const existing = cart.find((item) => item.id === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id: productId, qty: 1 });
-      }
-      saveCart();
-      renderCart();
-      showToast("تمت إضافة المنتج إلى السلة");
-    }
-
-    function updateQty(productId, delta) {
-      const item = cart.find((i) => i.id === productId);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter((i) => i.id !== productId);
-      }
-      saveCart();
-      renderCart();
-    }
-
-    function removeItem(productId) {
-      cart = cart.filter((i) => i.id !== productId);
-      saveCart();
-      renderCart();
-    }
-
-    function renderCart() {
-      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
-      cartCount.textContent = String(totalItems);
-      cartItems.textContent = "";
-
-      if (!cart.length) {
-        const empty = document.createElement("p");
-        empty.style.textAlign = "center";
-        empty.style.color = "var(--muted)";
-        empty.style.padding = "2rem 0";
-        empty.textContent = "سلة التسوق فارغة حالياً.";
-        cartItems.appendChild(empty);
-        subtotalText.textContent = formatPrice(0);
-        deliveryText.textContent = formatPrice(0);
-        totalText.textContent = formatPrice(0);
-        return;
+          mushafContainer.appendChild(ayahsDiv);
+        } catch (err) {
+          mushafContainer.innerHTML = "";
+          const errorDiv = document.createElement("div");
+          errorDiv.className = "loading-state";
+          errorDiv.textContent = "تعذر تحميل السورة حالياً. يرجى المحاولة لاحقاً.";
+          mushafContainer.appendChild(errorDiv);
+        }
       }
 
-      let subtotal = 0;
-
-      cart.forEach((entry) => {
-        const product = PRODUCTS.find((p) => p.id === entry.id);
-        if (!product) return;
-        subtotal += product.price * entry.qty;
-
-        const row = document.createElement("div");
-        row.className = "cart-item";
-
-        const img = document.createElement("img");
-        img.src = product.image;
-        img.alt = product.title;
-        img.addEventListener("error", () => handleImgError(img, product.title));
-
-        const info = document.createElement("div");
-        info.className = "cart-item-info";
-
-        const title = document.createElement("div");
-        title.className = "cart-item-title";
-        title.textContent = product.title;
-
-        const price = document.createElement("div");
-        price.className = "cart-item-price";
-        price.textContent = `${formatPrice(product.price)} × ${entry.qty}`;
-
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.className = "remove-btn";
-        remove.textContent = "حذف";
-        remove.addEventListener("click", () => removeItem(product.id));
-
-        info.append(title, price, remove);
-
-        const controls = document.createElement("div");
-        controls.className = "qty-controls";
-
-        const minus = document.createElement("button");
-        minus.type = "button";
-        minus.className = "qty-btn";
-        minus.textContent = "-";
-        minus.setAttribute("aria-label", "تقليل الكمية");
-        minus.addEventListener("click", () => updateQty(product.id, -1));
-
-        const qty = document.createElement("span");
-        qty.textContent = String(entry.qty);
-
-        const plus = document.createElement("button");
-        plus.type = "button";
-        plus.className = "qty-btn";
-        plus.textContent = "+";
-        plus.setAttribute("aria-label", "زيادة الكمية");
-        plus.addEventListener("click", () => updateQty(product.id, 1));
-
-        controls.append(minus, qty, plus);
-        row.append(img, info, controls);
-        cartItems.appendChild(row);
+      loadSurahBtn.addEventListener("click", () => {
+        loadSurah(surahSelect.value);
       });
 
-      const delivery = STORE_CONFIG.deliveryFee;
-      subtotalText.textContent = formatPrice(subtotal);
-      deliveryText.textContent = formatPrice(delivery);
-      totalText.textContent = formatPrice(subtotal + delivery);
-    }
-
-    function openCart() {
-      cartDrawer.classList.add("open");
-      overlay.classList.add("open");
-    }
-
-    function closeCart() {
-      cartDrawer.classList.remove("open");
-      overlay.classList.remove("open");
-    }
-
-    document.getElementById("openCartBtn").addEventListener("click", openCart);
-    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
-    overlay.addEventListener("click", closeCart);
-
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCategory = btn.dataset.category;
-        renderProducts();
+      surahSelect.addEventListener("change", () => {
+        loadSurah(surahSelect.value);
       });
-    });
 
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderProducts();
-    });
+      loadSurahList();
 
-    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!cart.length) {
-        showToast("أضف منتجاً واحداً على الأقل أولاً");
-        return;
+      /* 5. الأدعية والأذكار التفاعلية */
+      const adhkarData = [
+        {
+          category: "رمضان",
+          text: "اللهم إنك عفو كريم تحب العفو فاعفُ عني.",
+          target: 3
+        },
+        {
+          category: "رمضان",
+          text: "ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله.",
+          target: 1
+        },
+        {
+          category: "رمضان",
+          text: "اللهم تقبل صيامنا وقيامنا وركوعنا وسجودنا واجعلنا من عتقائك من النار.",
+          target: 1
+        },
+        {
+          category: "الصباح والمساء",
+          text: "اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.",
+          target: 1
+        },
+        {
+          category: "الصباح والمساء",
+          text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.",
+          target: 3
+        },
+        {
+          category: "الصباح والمساء",
+          text: "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.",
+          target: 7
+        },
+        {
+          category: "جوامع الدعاء",
+          text: "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.",
+          target: 3
+        },
+        {
+          category: "جوامع الدعاء",
+          text: "يا مقلب القلوب ثبت قلبي على دينك.",
+          target: 3
+        }
+      ];
+
+      const adhkarGrid = document.getElementById("adhkar-grid");
+      const filterButtons = document.querySelectorAll("#adhkar-filters .tab-btn");
+
+      function renderAdhkar(filter) {
+        adhkarGrid.innerHTML = "";
+        const items = filter === "all"
+          ? adhkarData
+          : adhkarData.filter((item) => item.category === filter);
+
+        items.forEach((item) => {
+          let remaining = item.target;
+          const card = document.createElement("div");
+          card.className = "dhikr-card";
+
+          const cat = document.createElement("span");
+          cat.className = "dhikr-category";
+          cat.textContent = item.category;
+
+          const text = document.createElement("p");
+          text.className = "dhikr-text";
+          text.textContent = item.text;
+
+          const footer = document.createElement("div");
+          footer.className = "dhikr-footer";
+
+          const badge = document.createElement("span");
+          badge.className = "count-badge";
+          badge.textContent = "التكرار: " + item.target;
+
+          const btn = document.createElement("button");
+          btn.className = "count-btn";
+          btn.type = "button";
+          btn.textContent = "المتبقي: " + remaining;
+
+          btn.addEventListener("click", () => {
+            if (remaining > 0) {
+              remaining -= 1;
+              if (remaining === 0) {
+                btn.textContent = "تمت القراءة";
+                btn.classList.add("done");
+              } else {
+                btn.textContent = "المتبقي: " + remaining;
+              }
+            }
+          });
+
+          footer.appendChild(badge);
+          footer.appendChild(btn);
+          card.appendChild(cat);
+          card.appendChild(text);
+          card.appendChild(footer);
+          adhkarGrid.appendChild(card);
+        });
       }
 
-      const name = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("customerPhone").value.trim();
-      const address = document.getElementById("customerAddress").value.trim();
-      const notes = document.getElementById("customerNotes").value.trim();
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderAdhkar(btn.dataset.filter);
+        });
+      });
 
-      let subtotal = 0;
-      const lines = cart.map((entry) => {
-        const p = PRODUCTS.find((item) => item.id === entry.id);
-        if (!p) return "";
-        const lineTotal = p.price * entry.qty;
-        subtotal += lineTotal;
-        return `- ${p.title} (${entry.qty} × ${formatPrice(p.price)})`;
-      }).filter(Boolean);
+      renderAdhkar("all");
 
-      const total = subtotal + STORE_CONFIG.deliveryFee;
-      const msg = [
-        "طلب جديد من مزرعة الخير:",
-        ...lines,
-        `المجموع الفرعي: ${formatPrice(subtotal)}`,
-        `التوصيل: ${formatPrice(STORE_CONFIG.deliveryFee)}`,
-        `الإجمالي: ${formatPrice(total)}`,
-        "",
-        `الاسم: ${name}`,
-        `الهاتف: ${phone}`,
-        `العنوان: ${address}`,
-        notes ? `ملاحظات: ${notes}` : ""
-      ].filter(Boolean).join("\n");
+      /* 6. الاستغفار والتسبيح التفاعلي مع الحفظ المحلي */
+      const tasbihSelect = document.getElementById("tasbih-select");
+      const tasbihPhrase = document.getElementById("tasbih-phrase");
+      const counterCircle = document.getElementById("counter-circle");
+      const counterNumber = document.getElementById("counter-number");
+      const targetDisplay = document.getElementById("target-display");
+      const totalSavedEl = document.getElementById("total-saved");
+      const resetCurrentBtn = document.getElementById("reset-current");
+      const changeTargetBtn = document.getElementById("change-target");
 
-      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-    });
+      let currentCount = 0;
+      let targetCount = 33;
+      let totalSaved = 0;
 
-    renderProducts();
-    renderCart();
+      try {
+        totalSaved = parseInt(localStorage.getItem("ramadan_tasbih_total") || "0", 10) || 0;
+      } catch (e) {
+        totalSaved = 0;
+      }
+      totalSavedEl.textContent = totalSaved;
+
+      tasbihSelect.addEventListener("change", () => {
+        tasbihPhrase.textContent = tasbihSelect.value;
+        currentCount = 0;
+        counterNumber.textContent = "0";
+      });
+
+      counterCircle.addEventListener("click", () => {
+        currentCount += 1;
+        totalSaved += 1;
+        counterNumber.textContent = String(currentCount);
+        totalSavedEl.textContent = String(totalSaved);
+
+        try {
+          localStorage.setItem("ramadan_tasbih_total", String(totalSaved));
+        } catch (e) {}
+
+        if (navigator.vibrate) {
+          navigator.vibrate(25);
+        }
+
+        if (currentCount === targetCount && navigator.vibrate) {
+          navigator.vibrate([80, 40, 80]);
+        }
+      });
+
+      resetCurrentBtn.addEventListener("click", () => {
+        currentCount = 0;
+        counterNumber.textContent = "0";
+      });
+
+      changeTargetBtn.addEventListener("click", () => {
+        targetCount = targetCount === 33 ? 100 : 33;
+        targetDisplay.textContent = String(targetCount);
+      });
+    })();
   </script>
 </body>
 </html>
