@@ -1,344 +1,219 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>معرض الصور الديناميكي</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معرض الصور</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html {
+      width: 100%;
+      height: 100%;
+      background: #111;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
 
-        body, html {
-            width: 100%;
-            height: 100%;
-            background-color: #111;
-            overflow: hidden;
-            font-family: system-ui, -apple-system, sans-serif;
-        }
+    #gallery {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      gap: 4px;
+      padding: 4px;
+      grid-auto-flow: dense;
+    }
 
-        /* زر الرفع العائم */
-        .upload-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 100;
-            background: rgba(255, 255, 255, 0.9);
-            color: #111;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 30px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-            transition: transform 0.2s, background 0.2s;
-        }
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: #222;
+      border-radius: 4px;
+    }
 
-        .upload-btn:hover {
-            transform: scale(1.05);
-            background: #fff;
-        }
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
 
-        #fileInput {
-            display: none;
-        }
+    .photo-card:hover img { transform: scale(1.03); }
 
-        /* حاوية الصور التي تملأ الشاشة بالكامل */
-        #gallery {
-            width: 100vw;
-            height: 100vh;
-            display: grid;
-            gap: 4px;
-            padding: 4px;
-            grid-auto-flow: dense;
-        }
+    .empty-state {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 18px;
+      text-align: center;
+      padding: 20px;
+    }
 
-        .photo-card {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            cursor: pointer;
-            background: #222;
-            border-radius: 4px;
-        }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
 
-        .photo-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.3s ease;
-        }
+    .modal.active { display: flex; }
 
-        .photo-card:hover img {
-            transform: scale(1.04);
-        }
+    .modal img {
+      max-width: 96vw;
+      max-height: 94vh;
+      object-fit: contain;
+      border-radius: 6px;
+    }
 
-        /* رسالة الشاشة الفارغة */
-        .empty-state {
-            position: fixed;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #777;
-            font-size: 20px;
-            pointer-events: none;
-        }
-
-        /* نافذة عرض الصورة (Lightbox) */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.92);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal img {
-            max-width: 95vw;
-            max-height: 92vh;
-            object-fit: contain;
-            border-radius: 6px;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
-        }
-
-        .close-btn {
-            position: fixed;
-            top: 20px;
-            right: 25px;
-            color: #fff;
-            font-size: 35px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            line-height: 1;
-        }
-
-        /* زر الحذف في الزاوية السفلية اليسرى */
-        .delete-btn {
-            position: fixed;
-            bottom: 25px;
-            left: 25px;
-            background: #e53935;
-            color: #fff;
-            border: none;
-            padding: 12px 28px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(229, 57, 53, 0.4);
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .delete-btn:hover {
-            background: #c62828;
-            transform: scale(1.05);
-        }
-    </style>
+    .delete-zone {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background: rgba(180, 30, 30, 0.35);
+    }
+  </style>
 </head>
 <body>
+  <div id="emptyState" class="empty-state">ارفع الصور من 1.jpg إلى 100.jpg بجانب index.html</div>
+  <div id="gallery"></div>
 
-    <button class="upload-btn" onclick="document.getElementById('fileInput').click()">+ رفع صورة</button>
-    <input type="file" id="fileInput" accept="image/*" multiple>
+  <div id="modal" class="modal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="" />
+    <div class="delete-zone" onclick="deleteCurrentImage(event)">حذف</div>
+  </div>
 
-    <div id="emptyState" class="empty-state">لا توجد صور بعد.. اضغط على "رفع صورة" للبدء</div>
-    <div id="gallery"></div>
+  <script>
+    const TOTAL_IMAGES = 100;
+    const IMAGE_EXT = "jpg";
+    const LOCAL_IMAGES = Array.from(
+      { length: TOTAL_IMAGES },
+      (_, i) => `${i + 1}.${IMAGE_EXT}`
+    );
 
-    <!-- نافذة العرض الكامل -->
-    <div id="modal" class="modal" onclick="closeModal(event)">
-        <button class="close-btn" onclick="closeModal()">&times;</button>
-        <img id="modalImg" src="" alt="عرض الصورة">
-        <button class="delete-btn" onclick="deleteCurrentImage(event)">حذف</button>
-    </div>
+    const DELETE_PASSWORD = "As@19967";
+    const HIDDEN_KEY = "hidden_local_photos_v1";
 
-    <script>
-        const DELETE_PASSWORD = "As@19967";
-        const DB_NAME = "DynamicGalleryDB";
-        const STORE_NAME = "images";
-        let db;
-        let imagesData = [];
-        let currentImageId = null;
+    let hiddenSet = new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY) || "[]"));
+    let currentItem = null;
 
-        // تهيئة قاعدة البيانات المحلية IndexedDB لحفظ الصور بمساحة كبيرة
-        const request = indexedDB.open(DB_NAME, 1);
-        request.onupgradeneeded = (e) => {
-            db = e.target.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-                db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
-            }
-        };
-        request.onsuccess = (e) => {
-            db = e.target.result;
-            loadImages();
-        };
+    function getPhotos() {
+      return LOCAL_IMAGES
+        .filter((name) => !hiddenSet.has(name))
+        .map((name) => ({ id: name, src: "./" + name }));
+    }
 
-        // تحميل الصور وعرضها
-        function loadImages() {
-            const tx = db.transaction(STORE_NAME, "readonly");
-            const store = tx.objectStore(STORE_NAME);
-            const getAll = store.getAll();
-            getAll.onsuccess = () => {
-                imagesData = getAll.result;
-                renderGallery();
-            };
+    function renderGallery() {
+      const gallery = document.getElementById("gallery");
+      const empty = document.getElementById("emptyState");
+      const photos = getPhotos();
+
+      gallery.innerHTML = "";
+      if (!photos.length) {
+        empty.style.display = "flex";
+        gallery.style.display = "none";
+        return;
+      }
+
+      empty.style.display = "none";
+      gallery.style.display = "grid";
+
+      const count = photos.length;
+      if (count === 1) {
+        gallery.style.gridTemplateColumns = "1fr";
+        gallery.style.gridTemplateRows = "1fr";
+        appendPhoto(gallery, photos[0], 1, 1);
+        return;
+      }
+
+      if (count === 2) {
+        const isVertical = Math.random() > 0.5;
+        const split = Math.floor(Math.random() * 36) + 32;
+        if (isVertical) {
+          gallery.style.gridTemplateColumns = `${split}% ${100 - split}%`;
+          gallery.style.gridTemplateRows = "1fr";
+        } else {
+          gallery.style.gridTemplateColumns = "1fr";
+          gallery.style.gridTemplateRows = `${split}% ${100 - split}%`;
         }
+        photos.forEach((p) => appendPhoto(gallery, p, 1, 1));
+        return;
+      }
 
-        // التعامل مع رفع الصور
-        document.getElementById('fileInput').addEventListener('change', (e) => {
-            const files = Array.from(e.target.files);
-            if (!files.length) return;
+      const cols = Math.min(12, Math.max(4, Math.ceil(Math.sqrt(count) * 2.4)));
+      const rows = Math.min(12, Math.max(4, Math.ceil(count / (cols / 2)) * 2));
+      gallery.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      gallery.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
 
-            let processed = 0;
-            files.forEach(file => {
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    const tx = db.transaction(STORE_NAME, "readwrite");
-                    const store = tx.objectStore(STORE_NAME);
-                    store.add({ src: event.target.result });
-                    tx.oncomplete = () => {
-                        processed++;
-                        if (processed === files.length) {
-                            loadImages();
-                        }
-                    };
-                };
-                reader.readAsDataURL(file);
-            });
-            e.target.value = "";
-        });
-
-        // توليد تخطيط عشوائي متناسق يملأ الشاشة بالكامل
-        function renderGallery() {
-            const gallery = document.getElementById('gallery');
-            const emptyState = document.getElementById('emptyState');
-            gallery.innerHTML = '';
-
-            const count = imagesData.length;
-            if (count === 0) {
-                emptyState.style.display = 'flex';
-                gallery.style.display = 'none';
-                return;
-            }
-
-            emptyState.style.display = 'none';
-            gallery.style.display = 'grid';
-
-            // 1. صورة واحدة تملأ الشاشة بالكامل
-            if (count === 1) {
-                gallery.style.gridTemplateColumns = '1fr';
-                gallery.style.gridTemplateRows = '1fr';
-                appendImage(gallery, imagesData[0], 1, 1);
-                return;
-            }
-
-            // 2. صورتان: تقسيم عشوائي (طولي أو عرضي وبنسب متفاوتة)
-            if (count === 2) {
-                const isVertical = Math.random() > 0.5;
-                const split = Math.floor(Math.random() * 40) + 30; // بين 30% و 70%
-                if (isVertical) {
-                    gallery.style.gridTemplateColumns = `${split}% ${100 - split}%`;
-                    gallery.style.gridTemplateRows = '1fr';
-                } else {
-                    gallery.style.gridTemplateColumns = '1fr';
-                    gallery.style.gridTemplateRows = `${split}% ${100 - split}%`;
-                }
-                imagesData.forEach(img => appendImage(gallery, img, 1, 1));
-                return;
-            }
-
-            // 3. ثلاث صور فأكثر: شبكة عشوائية كثيفة (Dense Masonry Grid) تملأ الشاشة
-            const cols = Math.min(12, Math.max(4, Math.ceil(Math.sqrt(count) * 2.5)));
-            const rows = Math.min(12, Math.max(4, Math.ceil(count / (cols / 2)) * 2));
-
-            gallery.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-            gallery.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
-
-            // خلط ترتيب الصور عشوائياً في كل مرة
-            const shuffled = [...imagesData].sort(() => Math.random() - 0.5);
-
-            shuffled.forEach((img, index) => {
-                // تحديد أحجام عشوائية (مربعات ومستطيلات كبيرة وصغيرة)
-                let colSpan = 1;
-                let rowSpan = 1;
-
-                const rand = Math.random();
-                if (rand > 0.78 && count < 25) {
-                    colSpan = Math.min(cols, Math.floor(Math.random() * 2) + 2);
-                    rowSpan = Math.min(rows, Math.floor(Math.random() * 2) + 2);
-                } else if (rand > 0.50) {
-                    colSpan = Math.min(cols, 2);
-                    rowSpan = 1;
-                } else if (rand > 0.25) {
-                    colSpan = 1;
-                    rowSpan = Math.min(rows, 2);
-                }
-
-                // الصورة الأخيرة تتمدد لملء الفراغ المتبقي إن وجد
-                appendImage(gallery, img, colSpan, rowSpan);
-            });
+      const shuffled = [...photos].sort(() => Math.random() - 0.5);
+      shuffled.forEach((p) => {
+        const r = Math.random();
+        let colSpan = 1, rowSpan = 1;
+        if (r > 0.78 && count < 25) {
+          colSpan = Math.min(cols, Math.floor(Math.random() * 2) + 2);
+          rowSpan = Math.min(rows, Math.floor(Math.random() * 2) + 2);
+        } else if (r > 0.5) {
+          colSpan = Math.min(cols, 2);
+        } else if (r > 0.25) {
+          rowSpan = Math.min(rows, 2);
         }
+        appendPhoto(gallery, p, colSpan, rowSpan);
+      });
+    }
 
-        function appendImage(container, imgData, colSpan, rowSpan) {
-            const card = document.createElement('div');
-            card.className = 'photo-card';
-            card.style.gridColumn = `span ${colSpan}`;
-            card.style.gridRow = `span ${rowSpan}`;
-            card.onclick = () => openModal(imgData);
+    function appendPhoto(container, photo, colSpan, rowSpan) {
+      const card = document.createElement("div");
+      card.className = "photo-card";
+      card.style.gridColumn = `span ${colSpan}`;
+      card.style.gridRow = `span ${rowSpan}`;
+      card.onclick = () => {
+        currentItem = photo;
+        document.getElementById("modalImg").src = photo.src;
+        document.getElementById("modal").classList.add("active");
+      };
 
-            const img = document.createElement('img');
-            img.src = imgData.src;
-            card.appendChild(img);
-            container.appendChild(card);
-        }
+      const img = document.createElement("img");
+      img.src = photo.src;
+      img.loading = "eager";
+      img.onerror = () => card.remove();
+      card.appendChild(img);
+      container.appendChild(card);
+    }
 
-        // فتح نافذة عرض الصورة
-        function openModal(imgData) {
-            currentImageId = imgData.id;
-            document.getElementById('modalImg').src = imgData.src;
-            document.getElementById('modal').classList.add('active');
-        }
+    function closeModal() {
+      document.getElementById("modal").classList.remove("active");
+      currentItem = null;
+    }
 
-        // إغلاق النافذة
-        function closeModal(event) {
-            if (event && event.target.id !== 'modal' && !event.target.classList.contains('close-btn')) {
-                return;
-            }
-            document.getElementById('modal').classList.remove('active');
-            currentImageId = null;
-        }
+    function deleteCurrentImage(event) {
+      event.stopPropagation();
+      if (!currentItem) return;
+      const pass = prompt("أدخل كلمة المرور لحذف الصورة:");
+      if (pass !== DELETE_PASSWORD) {
+        if (pass !== null) alert("كلمة المرور غير صحيحة");
+        return;
+      }
 
-        // حذف الصورة بعد التحقق من كلمة المرور
-        function deleteCurrentImage(event) {
-            event.stopPropagation();
-            const pass = prompt("أدخل كلمة المرور لحذف الصورة:");
-            if (pass === null) return;
+      hiddenSet.add(currentItem.id);
+      localStorage.setItem(HIDDEN_KEY, JSON.stringify([...hiddenSet]));
+      closeModal();
+      renderGallery();
+    }
 
-            if (pass === DELETE_PASSWORD) {
-                const tx = db.transaction(STORE_NAME, "readwrite");
-                const store = tx.objectStore(STORE_NAME);
-                store.delete(currentImageId);
-                tx.oncomplete = () => {
-                    document.getElementById('modal').classList.remove('active');
-                    currentImageId = null;
-                    loadImages();
-                };
-            } else {
-                alert("كلمة المرور غير صحيحة!");
-            }
-        }
-    </script>
+    renderGallery();
+  </script>
 </body>
 </html>
