@@ -1,30 +1,58 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="رفيقي في رمضان: موقع إسلامي يضم التاريخ الهجري والميلادي، مواقيت الصلاة للخرطوم ومكة المكرمة، المصحف الشريف، الأدعية والأذكار، ومسبحة واستغفار تفاعلي." />
-  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="description" content="رفيقي في رمضان: موقع إسلامي بهوية زرقاء داكنة ووضع فاتح، يضم التاريخ الهجري والميلادي، مواقيت الصلاة للخرطوم ومكة المكرمة، المصحف الشريف، الأذكار، والتسبيح التفاعلي." />
+  <meta name="theme-color" content="#08152b" />
   <title>رفيقي في رمضان</title>
 
-  <!-- خطوط عربية ومصحفية -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    :root {
-      --primary: #0f3d2e;
-      --primary-light: #1a5c46;
-      --gold: #c9a24b;
-      --gold-soft: #f5ebd1;
-      --bg: #f8f6f0;
+    :root,
+    [data-theme="dark"] {
+      --navy-950: #050d1c;
+      --navy-900: #08152b;
+      --navy-800: #0e2447;
+      --navy-700: #163769;
+      --accent: #38bdf8;
+      --gold: #e2b857;
+      --gold-soft: rgba(226, 184, 87, 0.14);
+      --bg: #071122;
+      --surface: rgba(12, 27, 52, 0.86);
+      --surface-elevated: #112649;
+      --text: #eef4ff;
+      --muted: #9cb2d4;
+      --border: rgba(148, 184, 235, 0.18);
+      --mushaf-bg: #0b1d38;
+      --mushaf-border: rgba(226, 184, 87, 0.36);
+      --mushaf-text: #f5f8ff;
+      --shadow: 0 14px 34px rgba(2, 8, 20, 0.45);
+      --pattern: rgba(56, 189, 248, 0.06);
+    }
+
+    [data-theme="light"] {
+      --navy-950: #0a1f44;
+      --navy-900: #0d2754;
+      --navy-800: #153a7a;
+      --navy-700: #1f4f9e;
+      --accent: #0284c7;
+      --gold: #b88725;
+      --gold-soft: rgba(184, 135, 37, 0.12);
+      --bg: #f3f6fc;
       --surface: #ffffff;
-      --text: #1c2824;
-      --muted: #5c6b65;
-      --border: #e3dfd2;
-      --radius: 16px;
-      --shadow: 0 8px 24px rgba(15, 61, 46, 0.07);
+      --surface-elevated: #e9effa;
+      --text: #0b1d3a;
+      --muted: #4b6182;
+      --border: rgba(13, 39, 84, 0.14);
+      --mushaf-bg: #fcfaf2;
+      --mushaf-border: #d5be87;
+      --mushaf-text: #0d2240;
+      --shadow: 0 10px 28px rgba(10, 31, 68, 0.08);
+      --pattern: rgba(13, 39, 84, 0.05);
     }
 
     * {
@@ -36,22 +64,16 @@
     body {
       font-family: "Tajawal", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
-      background-image: radial-gradient(rgba(201, 162, 75, 0.14) 1px, transparent 1px);
-      background-size: 24px 24px;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(28, 78, 155, 0.24), transparent 45%),
+        radial-gradient(var(--pattern) 1px, transparent 1px);
+      background-size: 100% 100%, 22px 22px;
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.75;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary) 0%, #09261d 100%);
-      color: #ffffff;
-      padding: 1.5rem 1rem 2rem;
-      border-bottom: 4px solid var(--gold);
-      position: relative;
-      overflow: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .container {
@@ -61,38 +83,89 @@
       padding: 0 1rem;
     }
 
-    .hero-top {
+    header {
+      background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-800) 58%, var(--navy-700) 100%);
+      color: #ffffff;
+      padding: 1.35rem 1rem 2.25rem;
+      border-bottom: 2px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.16), transparent 40%);
+      pointer-events: none;
+    }
+
+    .topbar {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      text-align: center;
+      justify-content: space-between;
       gap: 0.75rem;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 1.1rem;
     }
 
     .brand-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(201, 162, 75, 0.18);
-      border: 1px solid rgba(201, 162, 75, 0.5);
-      color: #f6e1aa;
-      padding: 0.3rem 0.9rem;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(226, 184, 87, 0.45);
+      color: #f8e4b0;
+      padding: 0.32rem 0.9rem;
       border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-family: inherit;
       font-size: 0.88rem;
-      font-weight: 500;
+      font-weight: 700;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--gold);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.65rem;
+      position: relative;
+      z-index: 2;
     }
 
     h1 {
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      font-weight: 800;
+      font-family: "Aref Ruqaa", "Tajawal", serif;
+      font-size: clamp(2.1rem, 4.8vw, 3.2rem);
+      font-weight: 700;
       color: #ffffff;
-      letter-spacing: -0.3px;
+      line-height: 1.3;
     }
 
     .subtitle {
-      color: #d6e2dc;
+      color: #d6e5ff;
       font-size: 1rem;
-      max-width: 600px;
+      max-width: 620px;
     }
 
     .dates-bar {
@@ -100,31 +173,31 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.75rem;
-      margin-top: 1.25rem;
+      margin-top: 1.15rem;
     }
 
     .date-pill {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 13, 28, 0.45);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 184, 87, 0.35);
       padding: 0.55rem 1.15rem;
-      border-radius: 12px;
+      border-radius: 14px;
       font-size: 0.95rem;
       color: #ffffff;
     }
 
     .date-pill strong {
-      color: #f6d57a;
+      color: #f4d37e;
       margin-left: 0.35rem;
     }
 
     nav {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
     }
 
     .nav-inner {
@@ -142,31 +215,30 @@
     .tab-btn {
       flex: 0 0 auto;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-elevated);
       color: var(--text);
       font-family: inherit;
       font-size: 0.95rem;
       font-weight: 700;
-      padding: 0.55rem 1.1rem;
-      border-radius: 999px;
+      padding: 0.55rem 1.15rem;
+      border-radius: 12px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .tab-btn:hover {
       border-color: var(--gold);
-      color: var(--primary);
     }
 
     .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
+      border-color: var(--gold);
       color: #ffffff;
     }
 
     main {
       flex: 1;
-      padding: 1.75rem 0 3rem;
+      padding: 1.85rem 0 3rem;
     }
 
     .section {
@@ -184,29 +256,29 @@
     }
 
     .section-title {
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--text);
       margin-bottom: 1rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
     }
 
     .section-title::before {
       content: "";
       width: 6px;
-      height: 24px;
-      background: var(--gold);
-      border-radius: 4px;
+      height: 26px;
+      background: linear-gradient(180deg, var(--accent), var(--gold));
+      border-radius: 999px;
       display: inline-block;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem;
+      border-radius: 20px;
+      padding: 1.4rem;
       box-shadow: var(--shadow);
     }
 
@@ -220,23 +292,23 @@
 
     .city-btn {
       flex: 1;
-      min-width: 140px;
-      padding: 0.75rem 1rem;
-      border-radius: 12px;
+      min-width: 150px;
+      padding: 0.78rem 1rem;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-elevated);
       font-family: inherit;
       font-size: 1rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--text);
       cursor: pointer;
       transition: 0.2s ease;
     }
 
     .city-btn.active {
-      background: var(--gold-soft);
+      background: var(--navy-800);
       border-color: var(--gold);
-      color: var(--primary);
+      color: #ffffff;
     }
 
     .prayers-grid {
@@ -246,28 +318,28 @@
     }
 
     .prayer-item {
-      background: var(--bg);
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem;
+      border-top: 3px solid var(--gold);
+      border-radius: 16px;
+      padding: 1.05rem;
       text-align: center;
       transition: transform 0.2s ease;
     }
 
     .prayer-item:hover {
       transform: translateY(-2px);
-      border-color: var(--gold);
     }
 
     .prayer-name {
       font-size: 1rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--accent);
       margin-bottom: 0.3rem;
     }
 
     .prayer-time {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 800;
       color: var(--text);
       direction: ltr;
@@ -276,7 +348,7 @@
     .note-text {
       font-size: 0.88rem;
       color: var(--muted);
-      margin-top: 0.9rem;
+      margin-top: 0.95rem;
     }
 
     /* المصحف */
@@ -288,49 +360,41 @@
       align-items: center;
     }
 
-    select, input[type="search"] {
+    select {
       font-family: inherit;
       font-size: 0.98rem;
-      padding: 0.65rem 0.9rem;
-      border-radius: 12px;
+      padding: 0.68rem 0.95rem;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-elevated);
       color: var(--text);
       outline: none;
-    }
-
-    select {
       min-width: 220px;
       flex: 1;
     }
 
-    select:focus, input[type="search"]:focus {
+    select:focus {
       border-color: var(--gold);
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
       color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 0.65rem 1.25rem;
+      border: 1px solid rgba(226, 184, 87, 0.45);
+      border-radius: 14px;
+      padding: 0.68rem 1.3rem;
       font-family: inherit;
       font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-light);
     }
 
     .btn-outline {
       background: transparent;
-      color: var(--primary);
-      border: 1px solid var(--primary);
-      border-radius: 12px;
-      padding: 0.6rem 1.1rem;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.62rem 1.15rem;
       font-family: inherit;
       font-size: 0.95rem;
       font-weight: 700;
@@ -338,48 +402,46 @@
     }
 
     .btn-outline:hover {
-      background: var(--gold-soft);
       border-color: var(--gold);
     }
 
     .mushaf-page {
-      background: #fffdf7;
-      border: 2px solid #dfd3b0;
-      border-radius: var(--radius);
-      padding: 1.5rem 1.25rem;
-      box-shadow: inset 0 0 25px rgba(201, 162, 75, 0.08);
+      background: var(--mushaf-bg);
+      border: 2px solid var(--mushaf-border);
+      border-radius: 18px;
+      padding: 1.55rem 1.3rem;
     }
 
     .surah-header {
       text-align: center;
-      padding: 0.75rem 1rem;
+      padding: 0.85rem 1rem;
       margin-bottom: 1rem;
       background: var(--gold-soft);
       border: 1px solid var(--gold);
-      border-radius: 12px;
-      color: var(--primary);
+      border-radius: 14px;
+      color: var(--text);
     }
 
     .surah-header h3 {
       font-family: "Amiri Quran", serif;
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       font-weight: 400;
     }
 
     .basmala {
       font-family: "Amiri Quran", serif;
       text-align: center;
-      font-size: 1.6rem;
-      color: var(--primary);
+      font-size: 1.65rem;
+      color: var(--gold);
       margin: 0.5rem 0 1.25rem;
     }
 
     .ayahs-container {
       font-family: "Amiri Quran", serif;
-      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-      line-height: 2.5;
+      font-size: clamp(1.38rem, 2.5vw, 1.8rem);
+      line-height: 2.55;
       text-align: justify;
-      color: #161f1c;
+      color: var(--mushaf-text);
     }
 
     .ayah-num {
@@ -387,11 +449,11 @@
       font-family: "Tajawal", sans-serif;
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--gold);
       background: var(--gold-soft);
       border: 1px solid var(--gold);
       border-radius: 999px;
-      padding: 0.05rem 0.5rem;
+      padding: 0.05rem 0.52rem;
       margin: 0 0.25rem;
       vertical-align: middle;
     }
@@ -413,21 +475,23 @@
     .dhikr-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-right: 5px solid var(--gold);
-      border-radius: var(--radius);
-      padding: 1.2rem;
+      border-right: 4px solid var(--gold);
+      border-radius: 18px;
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 0.9rem;
+      box-shadow: var(--shadow);
     }
 
     .dhikr-category {
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--primary);
-      background: var(--gold-soft);
-      padding: 0.2rem 0.65rem;
+      color: var(--accent);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.7rem;
       border-radius: 999px;
       align-self: flex-start;
     }
@@ -454,10 +518,10 @@
     }
 
     .count-btn {
-      background: var(--primary);
+      background: var(--navy-800);
       color: #fff;
-      border: none;
-      border-radius: 10px;
+      border: 1px solid rgba(226, 184, 87, 0.35);
+      border-radius: 11px;
       padding: 0.45rem 0.95rem;
       font-family: inherit;
       font-size: 0.9rem;
@@ -466,10 +530,11 @@
     }
 
     .count-btn.done {
-      background: #2f7d5b;
+      background: #1b6b50;
+      border-color: #34d399;
     }
 
-    /* المسبحة والاستغفار التفاعلي */
+    /* المسبحة والاستغفار */
     .tasbih-wrapper {
       max-width: 520px;
       margin: 0 auto;
@@ -479,18 +544,18 @@
     .tasbih-phrase {
       font-family: "Amiri Quran", serif;
       font-size: 2rem;
-      color: var(--primary);
-      margin: 0.75rem 0;
+      color: var(--gold);
+      margin: 0.85rem 0;
       min-height: 3.2rem;
     }
 
     .counter-circle {
-      width: 190px;
-      height: 190px;
+      width: 194px;
+      height: 194px;
       margin: 1.25rem auto;
       border-radius: 50%;
-      background: radial-gradient(circle at top, var(--primary-light), var(--primary));
-      border: 6px solid var(--gold);
+      background: radial-gradient(circle at top, var(--navy-700), var(--navy-950));
+      border: 5px solid var(--gold);
       color: #ffffff;
       display: flex;
       flex-direction: column;
@@ -498,7 +563,7 @@
       justify-content: center;
       cursor: pointer;
       user-select: none;
-      box-shadow: 0 12px 30px rgba(15, 61, 46, 0.25);
+      box-shadow: 0 14px 34px rgba(5, 13, 28, 0.35);
       transition: transform 0.1s ease;
     }
 
@@ -514,17 +579,17 @@
 
     .counter-label {
       font-size: 0.92rem;
-      color: #f6e1aa;
+      color: #f4d37e;
       margin-top: 0.35rem;
     }
 
     .tasbih-stats {
       display: flex;
       justify-content: space-around;
-      background: var(--bg);
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.75rem;
+      border-radius: 14px;
+      padding: 0.78rem;
       margin: 1rem 0;
       font-size: 0.95rem;
     }
@@ -544,19 +609,16 @@
     }
 
     footer {
-      background: var(--primary);
-      color: #dce6e1;
+      background: var(--navy-950);
+      color: #c8d8f2;
       text-align: center;
       padding: 1.25rem 1rem;
       font-size: 0.9rem;
-      border-top: 3px solid var(--gold);
+      border-top: 2px solid var(--gold);
       margin-top: auto;
     }
 
     @media (min-width: 768px) {
-      .hero-top {
-        padding: 1rem 0;
-      }
       .nav-inner {
         justify-content: center;
       }
@@ -565,28 +627,35 @@
 </head>
 <body>
   <header>
-    <div class="container hero-top">
-      <div class="brand-badge">رمضان مبارك • اللهم بلغنا ليلة القدر</div>
-      <h1>رفيقي في رمضان</h1>
-      <p class="subtitle">رفيقك الإيماني اليومي لمواقيت الصلاة، تلاوة المصحف الشريف، الأذكار، والاستغفار والتسبيح التفاعلي.</p>
-      <div class="dates-bar" aria-live="polite">
-        <div class="date-pill"><strong>التاريخ الهجري:</strong> <span id="hijri-date">جاري التحميل...</span></div>
-        <div class="date-pill"><strong>التاريخ الميلادي:</strong> <span id="gregorian-date">جاري التحميل...</span></div>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand-badge">رمضان مبارك • اللهم بلغنا ليلة القدر</div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">الوضع الفاتح</span>
+        </button>
+      </div>
+      <div class="hero-top">
+        <h1>رفيقي في رمضان</h1>
+        <p class="subtitle">رفيقك الإيماني اليومي لمواقيت الصلاة، تلاوة المصحف الشريف، الأذكار، والاستغفار والتسبيح التفاعلي.</p>
+        <div class="dates-bar" aria-live="polite">
+          <div class="date-pill"><strong>التاريخ الهجري:</strong> <span id="hijri-date">جاري التحميل...</span></div>
+          <div class="date-pill"><strong>التاريخ الميلادي:</strong> <span id="gregorian-date">جاري التحميل...</span></div>
+        </div>
       </div>
     </div>
   </header>
 
   <nav aria-label="الأقسام الرئيسية">
     <div class="container nav-inner">
-      <button class="tab-btn active" data-tab="prayers">مواقيت الصلاة</button>
-      <button class="tab-btn" data-tab="quran">المصحف الشريف</button>
-      <button class="tab-btn" data-tab="adhkar">الأدعية والأذكار</button>
-      <button class="tab-btn" data-tab="tasbih">الاستغفار والتسبيح</button>
+      <button class="tab-btn active" data-tab="prayers" type="button">مواقيت الصلاة</button>
+      <button class="tab-btn" data-tab="quran" type="button">المصحف الشريف</button>
+      <button class="tab-btn" data-tab="adhkar" type="button">الأدعية والأذكار</button>
+      <button class="tab-btn" data-tab="tasbih" type="button">الاستغفار والتسبيح</button>
     </div>
   </nav>
 
   <main class="container">
-    <!-- قسم مواقيت الصلاة -->
     <section id="prayers" class="section active" aria-labelledby="prayers-heading">
       <h2 id="prayers-heading" class="section-title">مواقيت الصلاة (الخرطوم ومكة المكرمة)</h2>
       <div class="card">
@@ -601,7 +670,6 @@
       </div>
     </section>
 
-    <!-- قسم المصحف الشريف -->
     <section id="quran" class="section" aria-labelledby="quran-heading">
       <h2 id="quran-heading" class="section-title">المصحف الشريف (مصحف المدينة المنورة - رواية حفص)</h2>
       <div class="card">
@@ -617,7 +685,6 @@
       </div>
     </section>
 
-    <!-- قسم الأدعية والأذكار -->
     <section id="adhkar" class="section" aria-labelledby="adhkar-heading">
       <h2 id="adhkar-heading" class="section-title">الأدعية والأذكار</h2>
       <div class="filter-pills" id="adhkar-filters">
@@ -629,11 +696,10 @@
       <div id="adhkar-grid" class="dhikr-grid"></div>
     </section>
 
-    <!-- قسم التسبيح والاستغفار التفاعلي -->
     <section id="tasbih" class="section" aria-labelledby="tasbih-heading">
       <h2 id="tasbih-heading" class="section-title">الاستغفار والتسبيح التفاعلي</h2>
       <div class="card tasbih-wrapper">
-        <label for="tasbih-select" style="display:block; margin-bottom:0.5rem; font-weight:700; color:var(--primary);">اختر الذكر:</label>
+        <label for="tasbih-select" style="display:block; margin-bottom:0.5rem; font-weight:700;">اختر الذكر:</label>
         <select id="tasbih-select" style="width:100%;">
           <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
           <option value="سبحان الله وبحمده">سبحان الله وبحمده</option>
@@ -673,6 +739,39 @@
   <script>
     (function () {
       "use strict";
+
+      /* 0. تبديل الوضع الداكن والفاتح */
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeIcon = document.getElementById("theme-icon");
+      const themeLabel = document.getElementById("theme-label");
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(theme) {
+        const nextTheme = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", nextTheme);
+        const isLight = nextTheme === "light";
+        themeToggle.setAttribute("aria-pressed", String(isLight));
+        themeIcon.textContent = isLight ? "🌙" : "☀️";
+        themeLabel.textContent = isLight ? "الوضع الداكن" : "الوضع الفاتح";
+        if (themeMeta) {
+          themeMeta.setAttribute("content", isLight ? "#0d2754" : "#08152b");
+        }
+        try {
+          localStorage.setItem("ramadan_theme", nextTheme);
+        } catch (e) {}
+      }
+
+      let savedTheme = "dark";
+      try {
+        savedTheme = localStorage.getItem("ramadan_theme") || "dark";
+      } catch (e) {}
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener("click", () => {
+        const current = htmlEl.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
 
       /* 1. التنقل بين الأقسام */
       const tabButtons = document.querySelectorAll("nav .tab-btn");
@@ -720,18 +819,8 @@
       const prayerMethodNote = document.getElementById("prayer-method-note");
 
       const citiesConfig = {
-        khartoum: {
-          name: "الخرطوم",
-          city: "Khartoum",
-          country: "Sudan",
-          method: 5 // الهيئة العامة للمساحة (مناسبة للسودان ومصر)
-        },
-        makkah: {
-          name: "مكة المكرمة",
-          city: "Makkah",
-          country: "Saudi Arabia",
-          method: 4 // أم القرى
-        }
+        khartoum: { name: "الخرطوم", city: "Khartoum", country: "Sudan", method: 5 },
+        makkah: { name: "مكة المكرمة", city: "Makkah", country: "Saudi Arabia", method: 4 }
       };
 
       const prayerLabels = [
@@ -815,7 +904,7 @@
 
       loadPrayerTimes("khartoum");
 
-      /* 4. المصحف الشريف (مصحف المدينة المنورة - رواية حفص عن عاصم) */
+      /* 4. المصحف الشريف مع تعديل إزالة البسملة المكررة */
       const surahSelect = document.getElementById("surah-select");
       const loadSurahBtn = document.getElementById("load-surah-btn");
       const mushafContainer = document.getElementById("mushaf-container");
@@ -874,13 +963,14 @@
           const ayahsDiv = document.createElement("div");
           ayahsDiv.className = "ayahs-container";
 
+          const basmalaRegex = /^[\s\u064B-\u065F\u0670\u06D6-\u06ED]*ب[\u064B-\u065F\u0670]*س[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ه[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ر[\u064B-\u065F\u0670]*ح[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670\u06E5]*ن[\u064B-\u065F\u0670]*\s+[اأإٱآ][\u064B-\u065F\u0670]*ل[\u064B-\u065F\u0670]*ر[\u064B-\u065F\u0670]*ح[\u064B-\u065F\u0670]*ي[\u064B-\u065F\u0670]*م[\u064B-\u065F\u0670\u06D6-\u06ED]*\s*/u;
+
           surah.ayahs.forEach((a) => {
             let text = a.text;
             if (surah.number !== 1 && surah.number !== 9 && a.numberInSurah === 1) {
-              text = text.replace("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ", "");
+              text = text.replace(basmalaRegex, "");
             }
-            const spanText = document.createTextNode(text + " ");
-            ayahsDiv.appendChild(spanText);
+            ayahsDiv.appendChild(document.createTextNode(text + " "));
 
             const numSpan = document.createElement("span");
             numSpan.className = "ayah-num";
@@ -899,58 +989,20 @@
         }
       }
 
-      loadSurahBtn.addEventListener("click", () => {
-        loadSurah(surahSelect.value);
-      });
-
-      surahSelect.addEventListener("change", () => {
-        loadSurah(surahSelect.value);
-      });
-
+      loadSurahBtn.addEventListener("click", () => loadSurah(surahSelect.value));
+      surahSelect.addEventListener("change", () => loadSurah(surahSelect.value));
       loadSurahList();
 
       /* 5. الأدعية والأذكار التفاعلية */
       const adhkarData = [
-        {
-          category: "رمضان",
-          text: "اللهم إنك عفو كريم تحب العفو فاعفُ عني.",
-          target: 3
-        },
-        {
-          category: "رمضان",
-          text: "ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله.",
-          target: 1
-        },
-        {
-          category: "رمضان",
-          text: "اللهم تقبل صيامنا وقيامنا وركوعنا وسجودنا واجعلنا من عتقائك من النار.",
-          target: 1
-        },
-        {
-          category: "الصباح والمساء",
-          text: "اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.",
-          target: 1
-        },
-        {
-          category: "الصباح والمساء",
-          text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.",
-          target: 3
-        },
-        {
-          category: "الصباح والمساء",
-          text: "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.",
-          target: 7
-        },
-        {
-          category: "جوامع الدعاء",
-          text: "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.",
-          target: 3
-        },
-        {
-          category: "جوامع الدعاء",
-          text: "يا مقلب القلوب ثبت قلبي على دينك.",
-          target: 3
-        }
+        { category: "رمضان", text: "اللهم إنك عفو كريم تحب العفو فاعفُ عني.", target: 3 },
+        { category: "رمضان", text: "ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله.", target: 1 },
+        { category: "رمضان", text: "اللهم تقبل صيامنا وقيامنا وركوعنا وسجودنا واجعلنا من عتقائك من النار.", target: 1 },
+        { category: "الصباح والمساء", text: "اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.", target: 1 },
+        { category: "الصباح والمساء", text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", target: 3 },
+        { category: "الصباح والمساء", text: "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.", target: 7 },
+        { category: "جوامع الدعاء", text: "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.", target: 3 },
+        { category: "جوامع الدعاء", text: "يا مقلب القلوب ثبت قلبي على دينك.", target: 3 }
       ];
 
       const adhkarGrid = document.getElementById("adhkar-grid");
@@ -1018,7 +1070,7 @@
 
       renderAdhkar("all");
 
-      /* 6. الاستغفار والتسبيح التفاعلي مع الحفظ المحلي */
+      /* 6. الاستغفار والتسبيح التفاعلي */
       const tasbihSelect = document.getElementById("tasbih-select");
       const tasbihPhrase = document.getElementById("tasbih-phrase");
       const counterCircle = document.getElementById("counter-circle");
@@ -1056,11 +1108,7 @@
         } catch (e) {}
 
         if (navigator.vibrate) {
-          navigator.vibrate(25);
-        }
-
-        if (currentCount === targetCount && navigator.vibrate) {
-          navigator.vibrate([80, 40, 80]);
+          navigator.vibrate(currentCount === targetCount ? [80, 40, 80] : 25);
         }
       });
 
