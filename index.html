@@ -6,7 +6,7 @@
   <title>معرض الصور</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body, html {
+    html, body {
       width: 100%;
       height: 100%;
       background: #111;
@@ -28,7 +28,6 @@
       overflow: hidden;
       cursor: pointer;
       background: #111;
-      border-radius: 0;
     }
 
     .photo-card img {
@@ -37,17 +36,12 @@
       object-fit: cover;
       object-position: 50% 18%;
       display: block;
-      transform: scale(1.08);
-      transition: transform 0.25s ease;
+      transform: scale(1.06);
+      transition: transform 0.2s ease;
     }
 
-    .photo-card:hover {
-      z-index: 10;
-    }
-
-    .photo-card:hover img {
-      transform: scale(1.12);
-    }
+    .photo-card:hover { z-index: 10; }
+    .photo-card:hover img { transform: scale(1.12); }
 
     .empty-state {
       position: fixed;
@@ -84,14 +78,14 @@
       position: fixed;
       bottom: 22px;
       left: 22px;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.8);
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
       user-select: none;
       padding: 8px 14px;
       border-radius: 6px;
-      background: rgba(180, 30, 30, 0.35);
+      background: rgba(180, 30, 30, 0.45);
     }
   </style>
 </head>
@@ -107,7 +101,7 @@
   <script>
     const TOTAL_IMAGES = 100;
     const IMAGE_EXT = "jpg";
-    const LOCAL_IMAGES = Array.from(
+    const CANDIDATE_IMAGES = Array.from(
       { length: TOTAL_IMAGES },
       (_, i) => `${i + 1}.${IMAGE_EXT}`
     );
@@ -116,18 +110,29 @@
     const HIDDEN_KEY = "hidden_local_photos_v1";
 
     let hiddenSet = new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY) || "[]"));
+    let availablePhotos = [];
     let currentItem = null;
 
-    function getPhotos() {
-      return LOCAL_IMAGES
-        .filter((name) => !hiddenSet.has(name))
-        .map((name) => ({ id: name, src: "./" + name }));
+    function probeImage(name) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(name);
+        img.onerror = () => resolve(null);
+        img.src = `./${name}`;
+      });
+    }
+
+    async function discoverImages() {
+      const candidates = CANDIDATE_IMAGES.filter((name) => !hiddenSet.has(name));
+      const found = await Promise.all(candidates.map(probeImage));
+      availablePhotos = found.filter(Boolean).map((name) => ({ id: name, src: `./${name}` }));
+      renderGallery();
     }
 
     function renderGallery() {
       const gallery = document.getElementById("gallery");
       const empty = document.getElementById("emptyState");
-      const photos = getPhotos();
+      const photos = availablePhotos.filter((p) => !hiddenSet.has(p.id));
 
       gallery.innerHTML = "";
       if (!photos.length) {
@@ -139,54 +144,59 @@
       empty.style.display = "none";
       gallery.style.display = "grid";
 
-      const count = photos.length;
-      if (count === 1) {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      if (photos.length === 1) {
         gallery.style.gridTemplateColumns = "1fr";
         gallery.style.gridTemplateRows = "1fr";
-        appendPhoto(gallery, photos[0], 1, 1);
+        appendTile(gallery, photos[0], 1, 1, 1, 1);
         return;
       }
 
-      if (count === 2) {
-        const isVertical = Math.random() > 0.5;
-        const split = Math.floor(Math.random() * 36) + 32;
-        if (isVertical) {
-          gallery.style.gridTemplateColumns = `${split}% ${100 - split}%`;
-          gallery.style.gridTemplateRows = "1fr";
-        } else {
-          gallery.style.gridTemplateColumns = "1fr";
-          gallery.style.gridTemplateRows = `${split}% ${100 - split}%`;
-        }
-        photos.forEach((p) => appendPhoto(gallery, p, 1, 1));
-        return;
-      }
+      const cols = vw < 520 ? 5 : vw < 900 ? 7 : vw < 1400 ? 10 : 12;
+      const targetCellSize = vw / cols;
+      const rows = Math.max(3, Math.round(vh / targetCellSize));
 
-      const cols = Math.min(12, Math.max(4, Math.ceil(Math.sqrt(count) * 2.4)));
-      const rows = Math.min(12, Math.max(4, Math.ceil(count / (cols / 2)) * 2));
       gallery.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
       gallery.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
 
-      const shuffled = [...photos].sort(() => Math.random() - 0.5);
-      shuffled.forEach((p) => {
-        const r = Math.random();
-        let colSpan = 1, rowSpan = 1;
-        if (r > 0.78 && count <= 25) {
-          colSpan = Math.min(cols, Math.floor(Math.random() * 2) + 2);
-          rowSpan = Math.min(rows, Math.floor(Math.random() * 2) + 2);
-        } else if (r > 0.5) {
-          colSpan = Math.min(cols, 2);
-        } else if (r > 0.25) {
-          rowSpan = Math.min(rows, 2);
+      const occupied = Array.from({ length: rows }, () => Array(cols).fill(false));
+      const pool = [...photos].sort(() => Math.random() - 0.5);
+      let poolIndex = 0;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (occupied[r][c]) continue;
+
+          const maxW = Math.min(2, cols - c);
+          const maxH = Math.min(2, rows - r);
+
+          let w = 1;
+          let h = 1;
+          const roll = Math.random();
+          if (roll > 0.72 && maxW >= 2 && !occupied[r][c + 1]) w = 2;
+          if (roll < 0.28 && maxH >= 2 && !occupied[r + 1][c]) h = 2;
+          if (w === 2 && h === 2 && (occupied[r + 1][c] || occupied[r + 1][c + 1])) h = 1;
+
+          for (let rr = r; rr < r + h; rr++) {
+            for (let cc = c; cc < c + w; cc++) {
+              occupied[rr][cc] = true;
+            }
+          }
+
+          const photo = pool[poolIndex % pool.length];
+          poolIndex++;
+          appendTile(gallery, photo, c + 1, r + 1, w, h);
         }
-        appendPhoto(gallery, p, colSpan, rowSpan);
-      });
+      }
     }
 
-    function appendPhoto(container, photo, colSpan, rowSpan) {
+    function appendTile(container, photo, colStart, rowStart, colSpan, rowSpan) {
       const card = document.createElement("div");
       card.className = "photo-card";
-      card.style.gridColumn = `span ${colSpan}`;
-      card.style.gridRow = `span ${rowSpan}`;
+      card.style.gridColumn = `${colStart} / span ${colSpan}`;
+      card.style.gridRow = `${rowStart} / span ${rowSpan}`;
       card.onclick = () => {
         currentItem = photo;
         document.getElementById("modalImg").src = photo.src;
@@ -196,7 +206,7 @@
       const img = document.createElement("img");
       img.src = photo.src;
       img.loading = "eager";
-      img.onerror = () => card.remove();
+      img.decoding = "async";
       card.appendChild(img);
       container.appendChild(card);
     }
@@ -221,7 +231,13 @@
       renderGallery();
     }
 
-    renderGallery();
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderGallery, 120);
+    });
+
+    discoverImages();
   </script>
 </body>
 </html>
